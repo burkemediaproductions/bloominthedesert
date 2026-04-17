@@ -1,0 +1,88 @@
+{
+  "notes": "Suggested Supabase-ready content structure so sections, text, images, and video can become editable later.",
+  "tables": [
+    {
+      "name": "pages",
+      "fields": {
+        "slug": "text unique",
+        "title": "text",
+        "meta_description": "text",
+        "hero_title": "text",
+        "hero_intro": "text",
+        "hero_media_type": "text",
+        "hero_media_path": "text",
+        "updated_at": "timestamp"
+      }
+    },
+    {
+      "name": "sections",
+      "fields": {
+        "page_slug": "text",
+        "section_key": "text",
+        "eyebrow": "text",
+        "heading": "text",
+        "body": "richtext",
+        "theme": "text",
+        "sort_order": "int",
+        "is_published": "boolean"
+      }
+    },
+    {
+      "name": "cards",
+      "fields": {
+        "section_key": "text",
+        "title": "text",
+        "body": "richtext",
+        "icon": "text",
+        "image_path": "text",
+        "link_url": "text",
+        "sort_order": "int"
+      }
+    },
+    {
+      "name": "faqs",
+      "fields": {
+        "question": "text",
+        "answer": "richtext",
+        "sort_order": "int",
+        "is_visible": "boolean"
+      }
+    },
+    {
+      "name": "resources",
+      "fields": {
+        "title": "text",
+        "summary": "text",
+        "category": "text",
+        "url": "text",
+        "image_path": "text",
+        "sort_order": "int"
+      }
+    },
+    {
+      "name": "services_archive",
+      "fields": {
+        "title": "text",
+        "service_date": "date",
+        "video_url": "text",
+        "bulletin_url": "text",
+        "thumbnail_path": "text",
+        "summary": "text",
+        "is_featured": "boolean"
+      }
+    },
+    {
+      "name": "site_settings",
+      "fields": {
+        "phone": "text",
+        "email": "text",
+        "address": "text",
+        "office_hours": "text",
+        "facebook_url": "text",
+        "youtube_url": "text",
+        "logo_path": "text",
+        "og_default": "text"
+      }
+    }
+  ]
+}
