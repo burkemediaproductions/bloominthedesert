@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where are church services held?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bloom worships at the Demuth Community Center, 3601 E. Mesquite Ave, Palm Springs, California."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time is worship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Worship is every Sunday from 10:00 AM to 11:00 AM with hospitality immediately after."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I watch the worship service online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Worship can be watched online through the church website, Facebook, or YouTube, and past services are available afterward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Bloom an inclusive church?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Bloom is dedicated to the inclusion of all people in practices, policies, and worship and is an Open and Affirming congregation in the United Church of Christ."
+      }
+    }
+  ]
+}

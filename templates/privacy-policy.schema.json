@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bloom in the Desert Ministries UCC",
+      "url": "https://bloominthedesert.org",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bloominthedesert.org/assets/img/brand/logo.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/bloominthedesertministriesucc",
+        "https://www.youtube.com/@BloomInTheDesert"
+      ],
+      "email": "info@bloominthedesert.org",
+      "telephone": "+1-760-327-3802"
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://bloominthedesert.org",
+      "name": "Bloom in the Desert Ministries UCC"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Privacy Policy | Bloom in the Desert Ministries UCC",
+      "url": "https://bloominthedesert.org/privacy-policy/",
+      "description": "Read the privacy policy for Bloom in the Desert Ministries and how website information may be collected and used.",
+      "inLanguage": "en-US"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bloom in the Desert Ministries UCC",
+      "url": "https://bloominthedesert.org",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bloominthedesert.org/assets/img/brand/logo.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/bloominthedesertministriesucc",
+        "https://www.youtube.com/@BloomInTheDesert"
+      ],
+      "email": "info@bloominthedesert.org",
+      "telephone": "+1-760-327-3802"
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://bloominthedesert.org",
+      "name": "Bloom in the Desert Ministries UCC"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Links & Resources | Bloom in the Desert Ministries UCC",
+      "url": "https://bloominthedesert.org/resources/",
+      "description": "Browse links and resources inspired by Bloom in the Desert Ministries, including faith resources, community support, planning tools, and justice-minded organizations.",
+      "inLanguage": "en-US"
+    }
+  ]
+}

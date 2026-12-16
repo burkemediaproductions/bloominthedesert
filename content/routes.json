@@ -1,0 +1,14 @@
+{
+  "home": "index.html",
+  "livestreams": "livestreams/index.html",
+  "terms": "terms/index.html",
+  "resources": "resources/index.html",
+  "about": "about/index.html",
+  "connect": "connect/index.html",
+  "ministries": "ministries/index.html",
+  "calendar": "calendar/index.html",
+  "privacy-policy": "privacy-policy/index.html",
+  "faq": "faq/index.html",
+  "donate": "donate/index.html",
+  "404": "404.html"
+}

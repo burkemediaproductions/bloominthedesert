@@ -1,0 +1,20 @@
+{
+  "name": "bloom-serviceup-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:local": "node scripts/local-preview.mjs",
+    "dev": "node scripts/local-preview.mjs && vite --host 0.0.0.0 dist",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test scripts/*.test.mjs",
+    "sync:youtube": "node scripts/sync-youtube.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}

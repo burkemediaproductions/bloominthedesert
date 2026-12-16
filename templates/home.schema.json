@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bloom in the Desert Ministries UCC",
+      "url": "https://bloominthedesert.org",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bloominthedesert.org/assets/img/brand/logo.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/bloominthedesertministriesucc",
+        "https://www.youtube.com/@BloomInTheDesert"
+      ],
+      "email": "info@bloominthedesert.org",
+      "telephone": "+1-760-327-3802"
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://bloominthedesert.org",
+      "name": "Bloom in the Desert Ministries UCC"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Bloom in the Desert Ministries UCC | Open and Affirming Church in Palm Springs",
+      "url": "https://bloominthedesert.org/",
+      "description": "Bloom in the Desert Ministries is an open and affirming United Church of Christ congregation in Palm Springs offering Sunday worship, livestreams, ministries, and compassionate community outreach.",
+      "inLanguage": "en-US"
+    }
+  ]
+}

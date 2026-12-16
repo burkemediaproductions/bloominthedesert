@@ -1,0 +1,5570 @@
+{
+  "format": "serviceup-tenant-migration/v1",
+  "tenant_slug": "bloominthedesert",
+  "source": {
+    "site": "Bloom in the Desert Ministries approved website"
+  },
+  "content_types": [
+    {
+      "slug": "gallery-images",
+      "singular": "Gallery photo",
+      "plural": "Gallery photos",
+      "type": "content",
+      "description": "Use gallery home-hero or home-community; sort order controls slides.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "gallery",
+          "label": "Gallery key (home-hero or home-community)",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "image",
+          "label": "Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 1
+        },
+        {
+          "key": "sort_order",
+          "label": "Sort order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        }
+      ]
+    },
+    {
+      "slug": "ministries",
+      "singular": "Ministry",
+      "plural": "Ministries",
+      "type": "content",
+      "description": "",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "summary",
+          "label": "Home card summary",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "body",
+          "label": "Full ministry description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "icon",
+          "label": "Home card icon",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "show_on_home",
+          "label": "Show on home",
+          "type": "boolean",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "sort_order",
+          "label": "Ministries page order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "home_order",
+          "label": "Home card order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 5
+        }
+      ]
+    },
+    {
+      "slug": "staff",
+      "singular": "Staff member",
+      "plural": "Staff",
+      "type": "content",
+      "description": "",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "body",
+          "label": "Full biography",
+          "type": "rich_text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "image",
+          "label": "Portrait and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 1
+        },
+        {
+          "key": "sort_order",
+          "label": "Sort order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        }
+      ]
+    },
+    {
+      "slug": "faqs",
+      "singular": "FAQ",
+      "plural": "FAQs",
+      "type": "content",
+      "description": "",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "sort_order",
+          "label": "Sort order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "singular": "Event",
+      "plural": "Events",
+      "type": "content",
+      "description": "Select weekly, repeating or special as the group. Dates are provided as displayed; confirm recurrence and year.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "group",
+          "label": "Group (weekly / repeating / special)",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "weekday",
+          "label": "Weekday abbreviation",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "month",
+          "label": "Month abbreviation",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "day",
+          "label": "Day of month",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "time_label",
+          "label": "Timing label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "time",
+          "label": "Time or recurrence",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 5
+        },
+        {
+          "key": "summary",
+          "label": "Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "sort_order",
+          "label": "Sort order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        }
+      ]
+    },
+    {
+      "slug": "resources",
+      "singular": "Resource",
+      "plural": "Resources",
+      "type": "content",
+      "description": "Existing resources are external links or short reference cards; no fabricated detail bodies.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "url",
+          "label": "Destination URL (or internal path)",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "summary",
+          "label": "Preview / reference text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "body",
+          "label": "Full content (optional)",
+          "type": "rich_text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "sort_order",
+          "label": "Sort order",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        }
+      ]
+    },
+    {
+      "slug": "worship-videos",
+      "singular": "Worship video",
+      "plural": "Worship videos",
+      "type": "content",
+      "description": "YouTube imports match on video ID, retain overrides and publication status.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "youtube_video_id",
+          "label": "YouTube video ID",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "source_title",
+          "label": "YouTube source title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "source_published_at",
+          "label": "YouTube publish date (ISO)",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "source_description",
+          "label": "YouTube description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "title_override",
+          "label": "Display title override",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "service_date",
+          "label": "Service date (if known)",
+          "type": "date",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 5
+        },
+        {
+          "key": "summary",
+          "label": "Summary (optional)",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "body",
+          "label": "Full description (optional)",
+          "type": "rich_text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "thumbnail",
+          "label": "Thumbnail override",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 9
+        },
+        {
+          "key": "bulletin_slug",
+          "label": "Bulletin entry slug",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "is_featured",
+          "label": "Featured video",
+          "type": "boolean",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "sort_order",
+          "label": "Manual order (0 = newest first)",
+          "type": "number",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        }
+      ]
+    },
+    {
+      "slug": "bulletins",
+      "singular": "Sunday bulletin",
+      "plural": "Sunday bulletins",
+      "type": "content",
+      "description": "Publish actual PDFs; latest is sorted by service date.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "service_date",
+          "label": "Service date",
+          "type": "date",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "pdf",
+          "label": "PDF file",
+          "type": "file",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "accept": "application/pdf"
+          },
+          "order_index": 1
+        },
+        {
+          "key": "summary",
+          "label": "Summary",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "body",
+          "label": "Full notes (optional)",
+          "type": "rich_text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "slug": "site-information",
+      "singular": "Site information",
+      "plural": "Site information",
+      "type": "content",
+      "description": "Shared header and footer. Menu labels and links are in native Menus.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "header_emphasis",
+          "label": "Header · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "header_body_text",
+          "label": "Header · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "header_link_url_760_327_3802",
+          "label": "Header · Link URL: (760) 327-3802",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 2
+        },
+        {
+          "key": "header_link_label",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "header_link_url_info_bloominthedesert_org",
+          "label": "Header · Link URL: info@bloominthedesert.org",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "header_link_label_2",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 5
+        },
+        {
+          "key": "header_link_url_bloom_in_the_desert_united_c",
+          "label": "Header · Link URL: Bloom in the Desert\n            United C",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "header_image",
+          "label": "Header · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 7
+        },
+        {
+          "key": "header_emphasis_2",
+          "label": "Header · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "header_small_text",
+          "label": "Header · Small text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "header_button_label",
+          "label": "Header · Button label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "header_link_url_watch_online",
+          "label": "Header · Link URL: Watch Online",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "header_link_label_3",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "header_link_url_plan_a_visit",
+          "label": "Header · Link URL: Plan a Visit",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "header_link_label_4",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "header_text",
+          "label": "Header · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "header_link_url_join_worship_online",
+          "label": "Header · Link URL: Join Worship Online",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "header_link_label_5",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        },
+        {
+          "key": "header_link_url_get_in_touch",
+          "label": "Header · Link URL: Get in Touch",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        },
+        {
+          "key": "header_link_label_6",
+          "label": "Header · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 19
+        },
+        {
+          "key": "footer_body_text",
+          "label": "Footer · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 21
+        },
+        {
+          "key": "footer_heading",
+          "label": "Footer · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 22
+        },
+        {
+          "key": "footer_emphasis",
+          "label": "Footer · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 23
+        },
+        {
+          "key": "footer_body_text_2",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 24
+        },
+        {
+          "key": "footer_body_text_3",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 25
+        },
+        {
+          "key": "footer_body_text_4",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 26
+        },
+        {
+          "key": "footer_heading_2",
+          "label": "Footer · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 27
+        },
+        {
+          "key": "footer_body_text_5",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 28
+        },
+        {
+          "key": "footer_body_text_6",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 29
+        },
+        {
+          "key": "footer_body_text_7",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 30
+        },
+        {
+          "key": "footer_heading_3",
+          "label": "Footer · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 35
+        },
+        {
+          "key": "footer_body_text_8",
+          "label": "Footer · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 36
+        }
+      ]
+    },
+    {
+      "slug": "home-page",
+      "singular": "Home page",
+      "plural": "Home page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 5
+        },
+        {
+          "key": "s1_link_url_plan_your_visit",
+          "label": "Hero · Link URL: Plan Your Visit",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s1_link_label",
+          "label": "Hero · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s1_link_url_watch_sunday_worship",
+          "label": "Hero · Link URL: Watch Sunday Worship",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s1_link_label_2",
+          "label": "Hero · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s1_text",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s1_text_2",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s1_text_3",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s1_heading",
+          "label": "Hero · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s1_emphasis",
+          "label": "Hero · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s1_text_4",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s1_emphasis_2",
+          "label": "Hero · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s1_text_5",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        },
+        {
+          "key": "s1_emphasis_3",
+          "label": "Hero · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        },
+        {
+          "key": "s1_text_6",
+          "label": "Hero · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 19
+        },
+        {
+          "key": "s2_image",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 20
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 21
+        },
+        {
+          "key": "s2_heading",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 22
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 23
+        },
+        {
+          "key": "s2_link_url_explore_our_story",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Link URL: Explore Our Story",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 24
+        },
+        {
+          "key": "s2_link_label",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 25
+        },
+        {
+          "key": "s2_link_url_read_faqs",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Link URL: Read FAQs",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 26
+        },
+        {
+          "key": "s2_link_label_2",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 27
+        },
+        {
+          "key": "s2_emphasis",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 28
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "Rooted in welcome, growing in faith, and blooming in service. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 29
+        },
+        {
+          "key": "s3_emphasis",
+          "label": "Join in person or online as you are able. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 30
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Join in person or online as you are able. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 31
+        },
+        {
+          "key": "s3_body_text_2",
+          "label": "Join in person or online as you are able. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 32
+        },
+        {
+          "key": "s3_heading",
+          "label": "Join in person or online as you are able. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 33
+        },
+        {
+          "key": "s3_body_text_3",
+          "label": "Join in person or online as you are able. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 34
+        },
+        {
+          "key": "s3_subheading",
+          "label": "Join in person or online as you are able. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 35
+        },
+        {
+          "key": "s3_body_text_4",
+          "label": "Join in person or online as you are able. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 36
+        },
+        {
+          "key": "s3_subheading_2",
+          "label": "Join in person or online as you are able. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 37
+        },
+        {
+          "key": "s3_body_text_5",
+          "label": "Join in person or online as you are able. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 38
+        },
+        {
+          "key": "s3_emphasis_2",
+          "label": "Join in person or online as you are able. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 39
+        },
+        {
+          "key": "s4_body_text",
+          "label": "Faith expressed through worship, nurture, justice, and generosity · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 40
+        },
+        {
+          "key": "s4_heading",
+          "label": "Faith expressed through worship, nurture, justice, and generosity · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 41
+        },
+        {
+          "key": "s4_body_text_2",
+          "label": "Faith expressed through worship, nurture, justice, and generosity · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 42
+        },
+        {
+          "key": "s4_link_url_see_all_ministry_areas",
+          "label": "Faith expressed through worship, nurture, justice, and generosity · Link URL: See All Ministry Areas",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 43
+        },
+        {
+          "key": "s4_link_label",
+          "label": "Faith expressed through worship, nurture, justice, and generosity · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 44
+        },
+        {
+          "key": "s5_body_text",
+          "label": "Serving Palm Springs and the wider community with compassion. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 45
+        },
+        {
+          "key": "s5_heading",
+          "label": "Serving Palm Springs and the wider community with compassion. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 46
+        },
+        {
+          "key": "s5_body_text_2",
+          "label": "Serving Palm Springs and the wider community with compassion. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 47
+        },
+        {
+          "key": "s5_emphasis",
+          "label": "Serving Palm Springs and the wider community with compassion. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 48
+        },
+        {
+          "key": "s5_text",
+          "label": "Serving Palm Springs and the wider community with compassion. · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 49
+        },
+        {
+          "key": "s5_emphasis_2",
+          "label": "Serving Palm Springs and the wider community with compassion. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 50
+        },
+        {
+          "key": "s5_text_2",
+          "label": "Serving Palm Springs and the wider community with compassion. · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 51
+        },
+        {
+          "key": "s5_text_3",
+          "label": "Serving Palm Springs and the wider community with compassion. · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 52
+        },
+        {
+          "key": "s5_emphasis_3",
+          "label": "Serving Palm Springs and the wider community with compassion. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 53
+        },
+        {
+          "key": "s5_text_4",
+          "label": "Serving Palm Springs and the wider community with compassion. · Text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 54
+        },
+        {
+          "key": "s5_subheading",
+          "label": "Serving Palm Springs and the wider community with compassion. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 55
+        },
+        {
+          "key": "s5_body_text_3",
+          "label": "Serving Palm Springs and the wider community with compassion. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 56
+        },
+        {
+          "key": "s5_subheading_2",
+          "label": "Serving Palm Springs and the wider community with compassion. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 57
+        },
+        {
+          "key": "s5_body_text_4",
+          "label": "Serving Palm Springs and the wider community with compassion. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 58
+        },
+        {
+          "key": "s5_subheading_3",
+          "label": "Serving Palm Springs and the wider community with compassion. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 59
+        },
+        {
+          "key": "s5_body_text_5",
+          "label": "Serving Palm Springs and the wider community with compassion. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 60
+        },
+        {
+          "key": "s6_heading",
+          "label": "Find your place in a community of worship, welcome, and good work · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 61
+        },
+        {
+          "key": "s6_body_text",
+          "label": "Find your place in a community of worship, welcome, and good work · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 62
+        },
+        {
+          "key": "s6_link_url_get_directions_contact_info",
+          "label": "Find your place in a community of worship, welcome, and good work · Link URL: Get Directions & Contact Info",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 63
+        },
+        {
+          "key": "s6_link_label",
+          "label": "Find your place in a community of worship, welcome, and good work · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 64
+        },
+        {
+          "key": "s6_link_url_support_the_mission",
+          "label": "Find your place in a community of worship, welcome, and good work · Link URL: Support the Mission",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 65
+        },
+        {
+          "key": "s6_link_label_2",
+          "label": "Find your place in a community of worship, welcome, and good work · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 66
+        }
+      ]
+    },
+    {
+      "slug": "livestreams-page",
+      "singular": "Livestreams page",
+      "plural": "Livestreams page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Join worship live or revisit a recent service anytime. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_heading",
+          "label": "Join worship live or revisit a recent service anytime. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Join worship live or revisit a recent service anytime. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Recent services and welcome videos. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s3_heading",
+          "label": "Recent services and welcome videos. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s3_body_text_2",
+          "label": "Recent services and welcome videos. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s3_link_url_see_full_youtube_archive",
+          "label": "Recent services and welcome videos. · Link URL: See Full YouTube Archive",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s3_link_label",
+          "label": "Recent services and welcome videos. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s3_link_url_browse_all_bulletins",
+          "label": "Recent services and welcome videos. · Link URL: Browse All Bulletins",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s3_link_label_2",
+          "label": "Recent services and welcome videos. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        }
+      ]
+    },
+    {
+      "slug": "terms-page",
+      "singular": "Terms page",
+      "plural": "Terms page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_subheading",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_subheading_2",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_subheading_3",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s2_subheading_4",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s2_body_text_4",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s2_link_url_info_bloominthedesert_org",
+          "label": "Section 2 · Link URL: info@bloominthedesert.org",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s2_link_label",
+          "label": "Section 2 · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s2_body_text_5",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        }
+      ]
+    },
+    {
+      "slug": "resources-page",
+      "singular": "Resources page",
+      "plural": "Resources page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_heading",
+          "label": "Bloom-created and frequently referenced resources. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Bloom-created and frequently referenced resources. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s3_heading",
+          "label": "Explore Helpful Links & Resources · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Explore Helpful Links & Resources · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s3_subheading",
+          "label": "Explore Helpful Links & Resources · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s3_subheading_2",
+          "label": "Explore Helpful Links & Resources · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s3_subheading_3",
+          "label": "Explore Helpful Links & Resources · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s3_subheading_4",
+          "label": "Explore Helpful Links & Resources · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s3_subheading_5",
+          "label": "Explore Helpful Links & Resources · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        }
+      ]
+    },
+    {
+      "slug": "about-page",
+      "singular": "About page",
+      "plural": "About page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_heading",
+          "label": "A loving, safe, inclusive faith community. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_body_text",
+          "label": "A loving, safe, inclusive faith community. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_subheading",
+          "label": "A loving, safe, inclusive faith community. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_list_item",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_list_item_2",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_list_item_3",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s2_list_item_4",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s2_list_item_5",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s2_list_item_6",
+          "label": "A loving, safe, inclusive faith community. · List item",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s3_image",
+          "label": "Open and affirming in worship, policy, and community life. · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 16
+        },
+        {
+          "key": "s3_heading",
+          "label": "Open and affirming in worship, policy, and community life. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Open and affirming in worship, policy, and community life. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        },
+        {
+          "key": "s3_link_url_explore_ministries",
+          "label": "Open and affirming in worship, policy, and community life. · Link URL: Explore Ministries",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 19
+        },
+        {
+          "key": "s3_link_label",
+          "label": "Open and affirming in worship, policy, and community life. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 20
+        },
+        {
+          "key": "s3_link_url_helpful_resources",
+          "label": "Open and affirming in worship, policy, and community life. · Link URL: Helpful Resources",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 21
+        },
+        {
+          "key": "s3_link_label_2",
+          "label": "Open and affirming in worship, policy, and community life. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 22
+        },
+        {
+          "key": "s4_heading",
+          "label": "How Bloom lives out its mission. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 23
+        },
+        {
+          "key": "s4_body_text",
+          "label": "How Bloom lives out its mission. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 24
+        },
+        {
+          "key": "s4_subheading",
+          "label": "How Bloom lives out its mission. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 25
+        },
+        {
+          "key": "s4_body_text_2",
+          "label": "How Bloom lives out its mission. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 26
+        },
+        {
+          "key": "s4_subheading_2",
+          "label": "How Bloom lives out its mission. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 27
+        },
+        {
+          "key": "s4_body_text_3",
+          "label": "How Bloom lives out its mission. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 28
+        },
+        {
+          "key": "s4_subheading_3",
+          "label": "How Bloom lives out its mission. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 29
+        },
+        {
+          "key": "s4_body_text_4",
+          "label": "How Bloom lives out its mission. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 30
+        },
+        {
+          "key": "s5_heading",
+          "label": "Experience the spirit of Bloom for yourself. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 31
+        },
+        {
+          "key": "s5_body_text",
+          "label": "Experience the spirit of Bloom for yourself. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 32
+        },
+        {
+          "key": "s5_link_url_plan_a_visit",
+          "label": "Experience the spirit of Bloom for yourself. · Link URL: Plan a Visit",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 33
+        },
+        {
+          "key": "s5_link_label",
+          "label": "Experience the spirit of Bloom for yourself. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 34
+        },
+        {
+          "key": "s5_link_url_watch_online",
+          "label": "Experience the spirit of Bloom for yourself. · Link URL: Watch Online",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 35
+        },
+        {
+          "key": "s5_link_label_2",
+          "label": "Experience the spirit of Bloom for yourself. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 36
+        }
+      ]
+    },
+    {
+      "slug": "connect-page",
+      "singular": "Connect page",
+      "plural": "Connect page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_subheading",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_emphasis",
+          "label": "Section 2 · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_body_text_4",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s2_subheading_2",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s2_body_text_5",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s2_body_text_6",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s2_emphasis_2",
+          "label": "Section 2 · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s2_link_url_760_327_3802",
+          "label": "Section 2 · Link URL: (760) 327-3802",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        },
+        {
+          "key": "s2_link_label",
+          "label": "Section 2 · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        },
+        {
+          "key": "s2_emphasis_3",
+          "label": "Section 2 · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 19
+        },
+        {
+          "key": "s2_link_url_info_bloominthedesert_org",
+          "label": "Section 2 · Link URL: info@bloominthedesert.org",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 20
+        },
+        {
+          "key": "s2_link_label_2",
+          "label": "Section 2 · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 21
+        },
+        {
+          "key": "s2_emphasis_4",
+          "label": "Section 2 · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 22
+        },
+        {
+          "key": "s2_body_text_7",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 23
+        },
+        {
+          "key": "s3_heading",
+          "label": "Send a message. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 24
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Send a message. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 25
+        },
+        {
+          "key": "s3_form_label",
+          "label": "Send a message. · Form label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 26
+        },
+        {
+          "key": "s3_form_label_2",
+          "label": "Send a message. · Form label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 27
+        },
+        {
+          "key": "s3_form_label_3",
+          "label": "Send a message. · Form label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 28
+        },
+        {
+          "key": "s3_form_label_4",
+          "label": "Send a message. · Form label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 29
+        },
+        {
+          "key": "s3_form_label_5",
+          "label": "Send a message. · Form label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 30
+        },
+        {
+          "key": "s3_button_label",
+          "label": "Send a message. · Button label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 31
+        }
+      ]
+    },
+    {
+      "slug": "ministries-page",
+      "singular": "Ministries page",
+      "plural": "Ministries page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_heading",
+          "label": "Our ministry groups. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Our ministry groups. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s3_heading",
+          "label": "Social action and mission in real life. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s3_body_text",
+          "label": "Social action and mission in real life. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s3_subheading",
+          "label": "Social action and mission in real life. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s3_body_text_2",
+          "label": "Social action and mission in real life. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s3_subheading_2",
+          "label": "Social action and mission in real life. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s3_body_text_3",
+          "label": "Social action and mission in real life. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s3_subheading_3",
+          "label": "Social action and mission in real life. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s3_body_text_4",
+          "label": "Social action and mission in real life. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s3_image",
+          "label": "Social action and mission in real life. · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 17
+        },
+        {
+          "key": "s3_emphasis",
+          "label": "Social action and mission in real life. · Emphasis",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        },
+        {
+          "key": "s3_body_text_5",
+          "label": "Social action and mission in real life. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 19
+        },
+        {
+          "key": "s4_heading",
+          "label": "Looking for a place to participate and belong? · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 20
+        },
+        {
+          "key": "s4_body_text",
+          "label": "Looking for a place to participate and belong? · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 21
+        },
+        {
+          "key": "s4_link_url_connect_with_bloom",
+          "label": "Looking for a place to participate and belong? · Link URL: Connect With Bloom",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 22
+        },
+        {
+          "key": "s4_link_label",
+          "label": "Looking for a place to participate and belong? · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 23
+        },
+        {
+          "key": "s4_link_url_see_faqs",
+          "label": "Looking for a place to participate and belong? · Link URL: See FAQs",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 24
+        },
+        {
+          "key": "s4_link_label_2",
+          "label": "Looking for a place to participate and belong? · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 25
+        }
+      ]
+    },
+    {
+      "slug": "calendar-page",
+      "singular": "Calendar page",
+      "plural": "Calendar page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_body_text",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_heading",
+          "label": "A steady rhythm of worship, learning, and community care. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_subheading",
+          "label": "A steady rhythm of worship, learning, and community care. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_body_text_4",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s2_body_text_5",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s2_subheading_2",
+          "label": "A steady rhythm of worship, learning, and community care. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s2_body_text_6",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s2_body_text_7",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s2_subheading_3",
+          "label": "A steady rhythm of worship, learning, and community care. · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        },
+        {
+          "key": "s2_body_text_8",
+          "label": "A steady rhythm of worship, learning, and community care. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 18
+        }
+      ]
+    },
+    {
+      "slug": "privacy-policy-page",
+      "singular": "Privacy Policy page",
+      "plural": "Privacy Policy page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_subheading",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_subheading_2",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_subheading_3",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "Section 2 · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        },
+        {
+          "key": "s2_subheading_4",
+          "label": "Section 2 · Subheading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 13
+        },
+        {
+          "key": "s2_body_text_4",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 14
+        },
+        {
+          "key": "s2_link_url_info_bloominthedesert_org",
+          "label": "Section 2 · Link URL: info@bloominthedesert.org",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 15
+        },
+        {
+          "key": "s2_link_label",
+          "label": "Section 2 · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 16
+        },
+        {
+          "key": "s2_body_text_5",
+          "label": "Section 2 · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 17
+        }
+      ]
+    },
+    {
+      "slug": "faq-page",
+      "singular": "Faq page",
+      "plural": "Faq page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        }
+      ]
+    },
+    {
+      "slug": "donate-page",
+      "singular": "Donate page",
+      "plural": "Donate page",
+      "type": "content",
+      "description": "Edit this page’s SEO, section copy, links and images. Keep its entry published and slug unchanged.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "seo_title",
+          "label": "SEO · Page title",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 0
+        },
+        {
+          "key": "meta_description",
+          "label": "SEO · Description",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 1
+        },
+        {
+          "key": "social_image",
+          "label": "SEO · Social sharing image",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 2
+        },
+        {
+          "key": "s1_image",
+          "label": "Hero · Image and alt text",
+          "type": "image",
+          "required": false,
+          "help_text": "",
+          "config": {
+            "visibility": "public",
+            "subfields": {
+              "title": {
+                "show": false
+              },
+              "caption": {
+                "show": false
+              },
+              "credit": {
+                "show": false
+              }
+            }
+          },
+          "order_index": 3
+        },
+        {
+          "key": "s1_body_text",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 4
+        },
+        {
+          "key": "s1_body_text_2",
+          "label": "Hero · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 6
+        },
+        {
+          "key": "s2_body_text",
+          "label": "Support Bloom’s mission with secure online giving. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 7
+        },
+        {
+          "key": "s2_heading",
+          "label": "Support Bloom’s mission with secure online giving. · Heading",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 8
+        },
+        {
+          "key": "s2_body_text_2",
+          "label": "Support Bloom’s mission with secure online giving. · Body text",
+          "type": "textarea",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 9
+        },
+        {
+          "key": "s2_link_url_questions_about_giving",
+          "label": "Support Bloom’s mission with secure online giving. · Link URL: Questions About Giving",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 10
+        },
+        {
+          "key": "s2_link_label",
+          "label": "Support Bloom’s mission with secure online giving. · Link label",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 11
+        },
+        {
+          "key": "s2_body_text_3",
+          "label": "Support Bloom’s mission with secure online giving. · Body text",
+          "type": "text",
+          "required": false,
+          "help_text": "",
+          "config": {},
+          "order_index": 12
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-01",
+      "title": "Home Hero 1",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-1.jpg",
+          "alt": "Group of church members seated together smiling during a gathering at Bloom in the Desert Ministries in Palm Springs"
+        },
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-02",
+      "title": "Home Hero 2",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-2.jpg",
+          "alt": "Congregation gathered for worship service inside Demuth Community Center in Palm Springs"
+        },
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-03",
+      "title": "Home Hero 3",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-3.jpg",
+          "alt": "Exterior view of Bloom in the Desert Ministries church office building in Palm Springs"
+        },
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-04",
+      "title": "Home Hero 4",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-4.jpg",
+          "alt": "Church leaders and clergy standing together at the altar with colorful stoles inside Bloom in the Desert Ministries"
+        },
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-05",
+      "title": "Home Hero 5",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-5.jpg",
+          "alt": "Volunteers gathered around a table preparing items together at Bloom in the Desert Ministries community space"
+        },
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-06",
+      "title": "Home Hero 6",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-6.jpg",
+          "alt": "Church members enjoying an outdoor community meal and fellowship event at Bloom in the Desert Ministries"
+        },
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-07",
+      "title": "Home Hero 7",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-7.jpg",
+          "alt": "Community potluck with people serving food and gathering indoors at Bloom in the Desert Ministries"
+        },
+        "sort_order": 7
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-08",
+      "title": "Home Hero 8",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-8.jpg",
+          "alt": "Community members holding Faith Over Firearms signs at an outdoor event in Palm Springs"
+        },
+        "sort_order": 8
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-09",
+      "title": "Home Hero 9",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-9.jpg",
+          "alt": "Church altar decorated with banners, flowers, and communion table inside Bloom in the Desert Ministries"
+        },
+        "sort_order": 9
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-10",
+      "title": "Home Hero 10",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-10.jpg",
+          "alt": "Welcome banners and inclusive signage outside Bloom in the Desert Ministries church entrance"
+        },
+        "sort_order": 10
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-11",
+      "title": "Home Hero 11",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-11.jpg",
+          "alt": "Parking lot view of Demuth Community Center where Bloom in the Desert Ministries holds services in Palm Springs"
+        },
+        "sort_order": 11
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-12",
+      "title": "Home Hero 12",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-12.jpg",
+          "alt": "Church community presenting flowers and celebrating together during an indoor gathering at Bloom in the Desert Ministries"
+        },
+        "sort_order": 12
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-13",
+      "title": "Home Hero 13",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-13.jpg",
+          "alt": "Overhead view of church members seated at tables during a fellowship meal inside Bloom in the Desert Ministries"
+        },
+        "sort_order": 13
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-hero-14",
+      "title": "Home Hero 14",
+      "status": "published",
+      "data": {
+        "gallery": "home-hero",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-14.jpg",
+          "alt": "Welcome mat at entrance of Bloom in the Desert Ministries United Church of Christ in Palm Springs"
+        },
+        "sort_order": 14
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-01",
+      "title": "Home Community 1",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-15.jpg",
+          "alt": "Demuth Community Center entrance and parking area in Palm Springs with Bloom in the Desert Ministries sign in the foreground"
+        },
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-02",
+      "title": "Home Community 2",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-16.jpg",
+          "alt": "Overhead view of church members seated at purple-covered tables during a fellowship meal at Bloom in the Desert Ministries"
+        },
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-03",
+      "title": "Home Community 3",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-17.jpg",
+          "alt": "Group of community members smiling together at an indoor event connected to Bloom in the Desert Ministries"
+        },
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-04",
+      "title": "Home Community 4",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-18.jpg",
+          "alt": "Worship gathering inside Bloom in the Desert Ministries with red lantern decorations and people standing with service sheets"
+        },
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-05",
+      "title": "Home Community 5",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-19.jpg",
+          "alt": "Anniversary cake celebrating more than 20 years of Sunday worship for Bloom in the Desert Ministries"
+        },
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-06",
+      "title": "Home Community 6",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-20.jpg",
+          "alt": "Three church members in festive holiday outfits posing together inside Bloom in the Desert Ministries"
+        },
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-07",
+      "title": "Home Community 7",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-21.jpg",
+          "alt": "Worship leaders and singers standing near the altar during a service at Bloom in the Desert Ministries"
+        },
+        "sort_order": 7
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-08",
+      "title": "Home Community 8",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-22.jpg",
+          "alt": "Volunteer assembling children's backpacks and school supplies in a room at Bloom in the Desert Ministries"
+        },
+        "sort_order": 8
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-09",
+      "title": "Home Community 9",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-23.jpg",
+          "alt": "Small group gathered around a table for conversation and study in a home setting connected to Bloom in the Desert Ministries"
+        },
+        "sort_order": 9
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-10",
+      "title": "Home Community 10",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-24.jpg",
+          "alt": "Nighttime walkway lined with glowing luminaries in Palm Springs for a Bloom in the Desert Ministries event"
+        },
+        "sort_order": 10
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-11",
+      "title": "Home Community 11",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-25.jpg",
+          "alt": "Two community members holding Faith Over Firearms signs at an outdoor public witness event in Palm Springs"
+        },
+        "sort_order": 11
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-12",
+      "title": "Home Community 12",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-26.jpg",
+          "alt": "Three welcoming church members standing beside a wall with the word Welcome at Bloom in the Desert Ministries"
+        },
+        "sort_order": 12
+      }
+    },
+    {
+      "content_type_slug": "gallery-images",
+      "slug": "home-community-13",
+      "title": "Home Community 13",
+      "status": "published",
+      "data": {
+        "gallery": "home-community",
+        "image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-27.jpg",
+          "alt": "Bloom in the Desert Ministries group attending an LGBTQ film festival screening in a theater"
+        },
+        "sort_order": 13
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "welcome",
+      "title": "Welcome",
+      "status": "published",
+      "data": {
+        "body": "Creates an inviting, nurturing experience of coming to worship for newcomers and members alike.",
+        "summary": "Extravagant hospitality for newcomers, returning guests, and long-time members alike.",
+        "icon": "☀",
+        "show_on_home": true,
+        "sort_order": 1,
+        "home_order": 1
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "worship",
+      "title": "Worship",
+      "status": "published",
+      "data": {
+        "body": "Coordinates readings, music, décor, sacred seasons, and the flow of worship.",
+        "summary": "Thoughtful services shaped by readings, music, visual beauty, and sacred seasons.",
+        "icon": "♫",
+        "show_on_home": true,
+        "sort_order": 2,
+        "home_order": 2
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "nurture-community-life",
+      "title": "Nurture & Community Life",
+      "status": "published",
+      "data": {
+        "body": "Supports fellowship, care, and the loving outreach that keeps the community connected.",
+        "summary": "Friendship, care, fellowship, and shared moments that strengthen the body of the church.",
+        "icon": "♥",
+        "show_on_home": true,
+        "sort_order": 3,
+        "home_order": 3
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "social-action-missions",
+      "title": "Social Action & Missions",
+      "status": "published",
+      "data": {
+        "body": "Encourages involvement in local, national, and international concerns of peace and justice.",
+        "summary": "Practical compassion and public witness through hunger relief, student support, and justice-minded advocacy.",
+        "icon": "✋",
+        "show_on_home": true,
+        "sort_order": 4,
+        "home_order": 6
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "education",
+      "title": "Education",
+      "status": "published",
+      "data": {
+        "body": "Offers adult education opportunities that engage, enlighten, and inspire thoughtful faith.",
+        "summary": "Book clubs, Bible study, and engaging opportunities for lifelong spiritual curiosity.",
+        "icon": "✦",
+        "show_on_home": true,
+        "sort_order": 5,
+        "home_order": 4
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "church-growth",
+      "title": "Church Growth",
+      "status": "published",
+      "data": {
+        "body": "Makes the church visible and known through welcome, publicity, and follow-up with newcomers.",
+        "summary": "Creative outreach and follow-up that helps people move from first visit to deeper belonging.",
+        "icon": "✢",
+        "show_on_home": true,
+        "sort_order": 6,
+        "home_order": 5
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "fund-development",
+      "title": "Fund Development",
+      "status": "published",
+      "data": {
+        "body": "Nurtures generous giving and strengthens the church’s capacity for ministry and mission.",
+        "summary": "",
+        "icon": "",
+        "show_on_home": false,
+        "sort_order": 7,
+        "home_order": 99
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "pastor-parish",
+      "title": "Pastor Parish",
+      "status": "published",
+      "data": {
+        "body": "Supports healthy communication and trust between staff and congregation.",
+        "summary": "",
+        "icon": "",
+        "show_on_home": false,
+        "sort_order": 8,
+        "home_order": 99
+      }
+    },
+    {
+      "content_type_slug": "ministries",
+      "slug": "permanence-facilities",
+      "title": "Permanence / Facilities",
+      "status": "published",
+      "data": {
+        "body": "Maintains and improves the congregation’s worship, office, and hospitality environments.",
+        "summary": "",
+        "icon": "",
+        "show_on_home": false,
+        "sort_order": 9,
+        "home_order": 99
+      }
+    },
+    {
+      "content_type_slug": "staff",
+      "slug": "our-settled-pastor-rev-james-bowman-harris",
+      "title": "Our Settled Pastor, Rev. James Bowman Harris",
+      "status": "published",
+      "data": {
+        "body": "<p>Bloom in the Desert Ministries is excited to announce our new settled Pastor, Rev. James Bowman Harris, who joined us officially on August 1.</p><p>Pastor James earned his BA, Cum Laude in Biblical Studies with a dual major in Preaching Ministry from Point University in Georgia and went on to earn a Master of Divinity from Emory University’s Candler School of Theology in Atlanta.</p><p>He was ordained into the United Church of Christ (UCC) at his home church, Kirkwood United Church of Christ in Atlanta and has served on the Board of Directors in the Southeastern Conference of the UCC. He has served congregations in Tennessee and Illinois before returning to Florida where he served as a hospice Chaplain in Fort Myers and as a chaplain with Gulf Coast Medical Center.</p><p>Prior to joining Bloom in the Desert, Pastor James served as a Hospice Chaplain and Bereavement Specialist with VITAS Healthcare in Wesley Chapel, FL. After serving for 5 years in chaplaincy, Rev. Harris began feeling God calling him back to serve as a pastor and the members and friends of Bloom in the Desert Ministries share his excitement in his return to that capacity with us.</p><p>Please join us in person or online on a future Sunday at 10:00 am as we worship together with Rev. Harris as our spiritual leader!</p>",
+        "image": {
+          "url": "/assets/img/Rev.-James-Bowman-Harris.jpeg",
+          "alt": "Photo of Our Settled Pastor, Rev. James Bowman Harris"
+        },
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "staff",
+      "slug": "administrative-assistant-bill-wallace",
+      "title": "Administrative Assistant, Bill Wallace",
+      "status": "published",
+      "data": {
+        "body": "<p>Bill Wallace greets visitors, answers the phone, and produces our weekly bulletins and assembles reports for Bloom's Open Council and Congregational meetings. He comes to us with a background of 25 years working in Episcopal churches in Santa Monica, Anaheim, and Santa Ana as a parish administrator, secretary, and office manager. The transition to Bloom was easy, and Bill enjoys his interaction with parishioners and visitors to the office.</p><p>Bill and his husband, Larry Metcalf, joined Bloom shortly after visiting and are grateful to have found a spiritual home here in the desert.</p>",
+        "image": {
+          "url": "/assets/img/Bill-Wallace.jpeg",
+          "alt": "Photo of Administrative Assistant, Bill Wallace"
+        },
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "what-is-bloom-s-full-name",
+      "title": "What is Bloom’s full name?",
+      "status": "published",
+      "data": {
+        "answer": "Bloom in the Desert Ministries, United Church of Christ.",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "where-are-services-held",
+      "title": "Where are services held?",
+      "status": "published",
+      "data": {
+        "answer": "Sunday worship takes place at the Demuth Community Center, 3601 E. Mesquite Ave, Palm Springs, California.",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "what-time-is-worship",
+      "title": "What time is worship?",
+      "status": "published",
+      "data": {
+        "answer": "Every Sunday from 10:00 AM to 11:00 AM, followed by hospitality and conversation.",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "can-i-watch-online",
+      "title": "Can I watch online?",
+      "status": "published",
+      "data": {
+        "answer": "Yes. Bloom shares worship online through its website, YouTube, and social channels so people can join from anywhere.",
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "where-is-the-office",
+      "title": "Where is the office?",
+      "status": "published",
+      "data": {
+        "answer": "Bloom’s office is located at 400 S. El Cielo Rd., Suite G, Palm Springs, California 92262.",
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "what-are-office-hours",
+      "title": "What are office hours?",
+      "status": "published",
+      "data": {
+        "answer": "Tuesday through Thursday from noon to 5:00 PM, with other times by voicemail or arrangement.",
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "is-bloom-inclusive",
+      "title": "Is Bloom inclusive?",
+      "status": "published",
+      "data": {
+        "answer": "Yes. Bloom is committed to inclusion in worship, policy, and community life, with an open and affirming spirit.",
+        "sort_order": 7
+      }
+    },
+    {
+      "content_type_slug": "faqs",
+      "slug": "how-can-i-get-involved",
+      "title": "How can I get involved?",
+      "status": "published",
+      "data": {
+        "answer": "You can participate through worship, ministries, service opportunities, study groups, community life, and outreach.",
+        "sort_order": 8
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-sunday-worship-1",
+      "title": "Sunday Worship",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Sun",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "9:45 AM listing time / worship centered at 10:00 AM",
+        "summary": "Weekly worship gathering with community connection and hospitality.",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-lunch-service-well-in-the-desert-at-umcps-2",
+      "title": "Lunch Service: Well in the Desert at UMCPS",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Mon",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "10:30 AM",
+        "summary": "Ongoing service and outreach support through a regular lunch ministry.",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-lunch-service-well-in-the-desert-at-umcps-3",
+      "title": "Lunch Service: Well in the Desert at UMCPS",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Tue",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "10:30 AM",
+        "summary": "Continuing weekday outreach and food ministry partnership.",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-book-group-on-zoom-4",
+      "title": "Book Group on Zoom",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Tue",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "6:00 PM",
+        "summary": "Conversation, reflection, and connection through shared reading.",
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-lunch-service-well-in-the-desert-at-the-church-of-st-paul-in-the-desert-5",
+      "title": "Lunch Service: Well in the Desert at The Church of St Paul in the Desert",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Wed",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "10:30 AM",
+        "summary": "Midweek service with a neighboring community partnership.",
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-moderator-minister-meeting-6",
+      "title": "Moderator-Minister Meeting",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Thu",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "10:00 AM",
+        "summary": "Regular leadership touchpoint supporting planning and care.",
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-biblebites-on-zoom-7",
+      "title": "BibleBites on Zoom",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Thu",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "6:00 PM",
+        "summary": "A regular online gathering for scripture reflection and shared insight.",
+        "sort_order": 7
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "weekly-women-of-bloom-zoom-happy-hour-8",
+      "title": "Women of Bloom Zoom Happy Hour",
+      "status": "published",
+      "data": {
+        "group": "weekly",
+        "weekday": "Fri",
+        "month": "",
+        "day": "",
+        "time_label": "Time:",
+        "time": "4:00 PM",
+        "summary": "Fellowship and encouragement in an informal online setting.",
+        "sort_order": 8
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "repeating-officers-minister-meeting-1",
+      "title": "Officers-Minister Meeting",
+      "status": "published",
+      "data": {
+        "group": "repeating",
+        "weekday": "",
+        "month": "",
+        "day": "",
+        "time_label": "Likely rhythm:",
+        "time": "first Wednesday monthly",
+        "summary": "Time: 10:00 AM",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "repeating-communion-sunday-2",
+      "title": "Communion Sunday",
+      "status": "published",
+      "data": {
+        "group": "repeating",
+        "weekday": "",
+        "month": "",
+        "day": "",
+        "time_label": "Likely rhythm:",
+        "time": "recurring Sunday observance",
+        "summary": "Featured in the visible monthly calendar as a marked worship Sunday.",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "repeating-office-hours-3",
+      "title": "Office Hours",
+      "status": "published",
+      "data": {
+        "group": "repeating",
+        "weekday": "",
+        "month": "",
+        "day": "",
+        "time_label": "Office hours:",
+        "time": "Tuesday–Thursday, noon to 5:00 PM",
+        "summary": "Helpful for pastoral contact, admin questions, and connection.",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "special-communion-sunday-1",
+      "title": "Communion Sunday",
+      "status": "published",
+      "data": {
+        "group": "special",
+        "weekday": "",
+        "month": "Mar",
+        "day": "1",
+        "time_label": "",
+        "time": "",
+        "summary": "A featured Sunday in Bloom’s worship life.",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "special-reports-due-ministry-coordinators-2",
+      "title": "Reports Due Ministry Coordinators",
+      "status": "published",
+      "data": {
+        "group": "special",
+        "weekday": "",
+        "month": "Mar",
+        "day": "3",
+        "time_label": "",
+        "time": "",
+        "summary": "An administrative milestone supporting shared ministry planning.",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "events",
+      "slug": "special-spring-fling-3",
+      "title": "Spring Fling",
+      "status": "published",
+      "data": {
+        "group": "special",
+        "weekday": "",
+        "month": "Mar",
+        "day": "20",
+        "time_label": "Time:",
+        "time": "4:30 PM",
+        "summary": "A special community gathering in the visible monthly calendar.",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "featured-planning-ahead",
+      "title": "Planning Ahead",
+      "status": "published",
+      "data": {
+        "category": "featured",
+        "summary": "Support materials such as the Sunflower Legacy Circle planning binder help members and families organize important information and end-of-life wishes with care.",
+        "url": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "featured-local-interest",
+      "title": "Local Interest",
+      "status": "published",
+      "data": {
+        "category": "featured",
+        "summary": "Guides and links can highlight trusted Palm Springs area resources, community partners, and place-based opportunities for connection.",
+        "url": "",
+        "body": "",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "featured-wider-interest",
+      "title": "Wider Interest",
+      "status": "published",
+      "data": {
+        "category": "featured",
+        "summary": "Resources can point to the United Church of Christ, progressive Christian organizations, LGBTQIA+ support, devotional content, and justice-centered networks.",
+        "url": "",
+        "body": "",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-united-church-of-christ",
+      "title": "United Church of Christ",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://www.ucc.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-new-revised-standard-version-bible",
+      "title": "New Revised Standard Version Bible",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://www.biblegateway.com/versions/New-Revised-Standard-Version-NRSV-Bible/",
+        "summary": "",
+        "body": "",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-beliefnet",
+      "title": "Beliefnet",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://www.beliefnet.com/",
+        "summary": "",
+        "body": "",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-the-center-for-progressive-christianity",
+      "title": "The Center for Progressive Christianity",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://tcpc.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-progressive-christians-uniting",
+      "title": "Progressive Christians Uniting",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://progressivechristiansuniting.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "faith-scripture-whosoever",
+      "title": "Whosoever",
+      "status": "published",
+      "data": {
+        "category": "faith-scripture",
+        "url": "https://whosoever.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "community-support-advocacy-the-center-palm-springs",
+      "title": "The Center (Palm Springs)",
+      "status": "published",
+      "data": {
+        "category": "community-support-advocacy",
+        "url": "https://thecenterps.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "community-support-advocacy-family-acceptance-project",
+      "title": "Family Acceptance Project",
+      "status": "published",
+      "data": {
+        "category": "community-support-advocacy",
+        "url": "https://familyacceptanceproject.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "community-support-advocacy-family-pride-coalition",
+      "title": "Family Pride Coalition",
+      "status": "published",
+      "data": {
+        "category": "community-support-advocacy",
+        "url": "https://familypride.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "community-support-advocacy-the-trevor-project",
+      "title": "The Trevor Project",
+      "status": "published",
+      "data": {
+        "category": "community-support-advocacy",
+        "url": "https://www.thetrevorproject.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "justice-learning-reflection-clue-clergy-laity-united-for-economic-justice",
+      "title": "CLUE – Clergy & Laity United for Economic Justice",
+      "status": "published",
+      "data": {
+        "category": "justice-learning-reflection",
+        "url": "https://www.cluejustice.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "justice-learning-reflection-the-martin-luther-king-jr-research-education-institute",
+      "title": "The Martin Luther King Jr. Research & Education Institute",
+      "status": "published",
+      "data": {
+        "category": "justice-learning-reflection",
+        "url": "https://kinginstitute.stanford.edu/",
+        "summary": "",
+        "body": "",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "justice-learning-reflection-gandhi-institute",
+      "title": "Gandhi Institute",
+      "status": "published",
+      "data": {
+        "category": "justice-learning-reflection",
+        "url": "https://gandhiinstitute.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "justice-learning-reflection-united-for-peace-justice",
+      "title": "United for Peace & Justice",
+      "status": "published",
+      "data": {
+        "category": "justice-learning-reflection",
+        "url": "https://www.unitedforpeace.org/",
+        "summary": "",
+        "body": "",
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "local-bloom-resources-city-of-palm-springs",
+      "title": "City of Palm Springs",
+      "status": "published",
+      "data": {
+        "category": "local-bloom-resources",
+        "url": "https://www.palmspringsca.gov/",
+        "summary": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "local-bloom-resources-sunflower-legacy-circle",
+      "title": "Sunflower Legacy Circle",
+      "status": "published",
+      "data": {
+        "category": "local-bloom-resources",
+        "url": "",
+        "summary": "Planning ahead resource for organizing important information and end-of-life wishes.",
+        "body": "",
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "resources",
+      "slug": "daily-inspiration-ucc-daily-devotional",
+      "title": "UCC Daily Devotional",
+      "status": "published",
+      "data": {
+        "category": "daily-inspiration",
+        "url": "https://www.ucc.org/daily_devotional/",
+        "summary": "",
+        "body": "",
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-nN-ffWnRgGQ",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "nN-ffWnRgGQ",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Featured Archive",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/nN-ffWnRgGQ/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": true,
+        "sort_order": 1
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-v5-YdgadrgE",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "v5-YdgadrgE",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/v5-YdgadrgE/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 2
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-BP9vkE8Jgr8",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "BP9vkE8Jgr8",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/BP9vkE8Jgr8/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 3
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-BKJ1O9Eee-Q",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "BKJ1O9Eee-Q",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/BKJ1O9Eee-Q/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 4
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-43EnSs4x5P0",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "43EnSs4x5P0",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/43EnSs4x5P0/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 5
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-4RqAH3NH32A",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "4RqAH3NH32A",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/4RqAH3NH32A/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 6
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-atlUUuHud_s",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "atlUUuHud_s",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/atlUUuHud_s/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 7
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-k4cpvfQz5fM",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "k4cpvfQz5fM",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/k4cpvfQz5fM/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 8
+      }
+    },
+    {
+      "content_type_slug": "worship-videos",
+      "slug": "youtube-wwXncEToFQk",
+      "title": "Welcome To Bloom!",
+      "status": "published",
+      "data": {
+        "youtube_video_id": "wwXncEToFQk",
+        "source_title": "Welcome To Bloom!",
+        "source_published_at": "",
+        "source_description": "",
+        "title_override": "",
+        "service_date": "",
+        "summary": "",
+        "body": "",
+        "category": "Archive Video",
+        "thumbnail": {
+          "url": "https://i.ytimg.com/vi/wwXncEToFQk/hqdefault.jpg",
+          "alt": "Thumbnail for Bloom in the Desert video archive item"
+        },
+        "bulletin_slug": "",
+        "is_featured": false,
+        "sort_order": 9
+      }
+    },
+    {
+      "content_type_slug": "site-information",
+      "slug": "bloom",
+      "title": "Bloom shared header and footer",
+      "status": "published",
+      "data": {
+        "header_emphasis": "Sunday Worship:",
+        "header_body_text": "10:00 AM at Demuth Community Center · Palm Springs",
+        "header_link_url_760_327_3802": "tel:17603273802",
+        "header_link_label": "(760) 327-3802",
+        "header_link_url_info_bloominthedesert_org": "mailto:info@bloominthedesert.org",
+        "header_link_label_2": "info@bloominthedesert.org",
+        "header_link_url_bloom_in_the_desert_united_c": "/",
+        "header_image": {
+          "url": "/assets/img/brand/logo.png",
+          "alt": "Bloom in the Desert Ministries UCC logo"
+        },
+        "header_emphasis_2": "Bloom in the Desert",
+        "header_small_text": "United Church of Christ",
+        "header_button_label": "Explore",
+        "header_link_url_watch_online": "/livestreams/",
+        "header_link_label_3": "Watch Online",
+        "header_link_url_plan_a_visit": "/connect/",
+        "header_link_label_4": "Plan a Visit",
+        "header_text": "Menu",
+        "header_link_url_join_worship_online": "/livestreams/",
+        "header_link_label_5": "Join Worship Online",
+        "header_link_url_get_in_touch": "/connect/",
+        "header_link_label_6": "Get in Touch",
+        "footer_body_text": "Bloom in the Desert Ministries is an open and affirming United Church of Christ congregation that worships weekly and connects daily with our community for good.",
+        "footer_heading": "Visit",
+        "footer_emphasis": "Sunday Worship",
+        "footer_body_text_2": "10:00 AM",
+        "footer_body_text_3": "Demuth Community Center",
+        "footer_body_text_4": "3601 E. Mesquite Ave, Palm Springs, CA 92264",
+        "footer_heading_2": "Office",
+        "footer_body_text_5": "400 S. El Cielo Rd., Suite G",
+        "footer_body_text_6": "Palm Springs, CA 92262",
+        "footer_body_text_7": "Tue–Thu · Noon–5:00 PM",
+        "footer_heading_3": "Explore",
+        "footer_body_text_8": "© 2026 Bloom in the Desert Ministries UCC. All rights reserved."
+      }
+    },
+    {
+      "content_type_slug": "home-page",
+      "slug": "home",
+      "title": "God’s Love and Good Works. You are welcome here.",
+      "status": "published",
+      "data": {
+        "seo_title": "Bloom in the Desert Ministries UCC | Open and Affirming Church in Palm Springs",
+        "meta_description": "Bloom in the Desert Ministries is an open and affirming United Church of Christ congregation in Palm Springs offering Sunday worship, livestreams, ministries, and compassionate community outreach.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-1.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_body_text": "Open and Affirming UCC Congregation",
+        "s1_body_text_2": "Bloom in the Desert Ministries is a progressive Christian community in Palm Springs that gathers for worship, connects through spiritual formation, and serves the wider community with compassion, generosity, and joy.",
+        "s1_link_url_plan_your_visit": "/connect/",
+        "s1_link_label": "Plan Your Visit",
+        "s1_link_url_watch_sunday_worship": "/livestreams/",
+        "s1_link_label_2": "Watch Sunday Worship",
+        "s1_text": "Sunday Worship · 10 AM",
+        "s1_text_2": "In Person + Online",
+        "s1_text_3": "Palm Springs",
+        "s1_heading": "This Week at Bloom",
+        "s1_emphasis": "Sunday Worship",
+        "s1_text_4": "Demuth Community Center · 10:00 AM with hospitality following service.",
+        "s1_emphasis_2": "Community Connection",
+        "s1_text_5": "Music, study, fellowship, and practical care that nurture faith in daily life.",
+        "s1_emphasis_3": "Faith in Action",
+        "s1_text_6": "Support for food access, school benevolence, and social justice throughout the Coachella Valley.",
+        "s2_image": {
+          "url": "/assets/img/UCC-JWFA-Logo.png",
+          "alt": "United Church of Christ Just World for All logo"
+        },
+        "s2_body_text": "Welcome",
+        "s2_heading": "Rooted in welcome, growing in faith, and blooming in service.",
+        "s2_body_text_2": "Bloom is a loving, safe, inclusive faith community that is intellectually challenging, emotionally supportive, and filled with the strength, integrity, and social responsibility that spirituality inspires. That spirit shapes our worship, our hospitality, and the way we show up for neighbors near and far.",
+        "s2_link_url_explore_our_story": "/about/",
+        "s2_link_label": "Explore Our Story",
+        "s2_link_url_read_faqs": "/faq/",
+        "s2_link_label_2": "Read FAQs",
+        "s2_emphasis": "Vision",
+        "s2_body_text_3": "To build a loving, safe, inclusive faith community that is thoughtful, supportive, and socially responsible.",
+        "s3_emphasis": "Photos of worship, shared care, and faithful presence",
+        "s3_body_text": "Moments from worship, fellowship, welcome, outreach, and community life at Bloom in the Desert Ministries.",
+        "s3_body_text_2": "Worship + Connection",
+        "s3_heading": "Join in person or online as you are able.",
+        "s3_body_text_3": "Worship is live every Sunday at 10:00 AM Pacific. Bloom’s digital presence makes it easy to watch live, revisit services later, and stay connected through weekly updates, special events, and shared ministry opportunities.",
+        "s3_subheading": "Livestream Worship",
+        "s3_body_text_4": "Gather online with a welcoming, reflective service that brings music, prayer, scripture, and a progressive Christian witness into homes near and far.",
+        "s3_subheading_2": "BloomNotes Newsletter",
+        "s3_body_text_5": "Stay informed with weekly information, featured announcements, special gatherings, and practical ways to connect throughout the week.",
+        "s3_emphasis_2": "Visit Us in Palm Springs",
+        "s4_body_text": "Ministries",
+        "s4_heading": "Faith expressed through worship, nurture, justice, and generosity.",
+        "s4_body_text_2": "Bloom’s ministries invite members and friends into meaningful participation. These ministries encourage belonging, deepen spiritual life, and help the congregation respond to real needs in the community.",
+        "s4_link_url_see_all_ministry_areas": "/ministries/",
+        "s4_link_label": "See All Ministry Areas",
+        "s5_body_text": "Community Impact",
+        "s5_heading": "Serving Palm Springs and the wider community with compassion.",
+        "s5_body_text_2": "Bloom’s outreach includes support for food insecurity, school children’s benevolence, national mission giving, local care partnerships, and a loving presence that extends beyond Sunday. The church’s visible witness is grounded in service, generosity, and peace with justice.",
+        "s5_emphasis": "10 AM",
+        "s5_text": "Weekly worship with hospitality immediately after.",
+        "s5_emphasis_2": "Tue–Thu",
+        "s5_text_2": "Noon to 5 pm",
+        "s5_text_3": "Office hours on Tuesday through Thursday to support care, communication, and community connection.",
+        "s5_emphasis_3": "Multiple Ministries",
+        "s5_text_4": "Ways to serve through worship, nurture, education, and outreach.",
+        "s5_subheading": "Food Access",
+        "s5_body_text_3": "Volunteer energy and coordinated giving support food bank outreach and practical care for neighbors in need.",
+        "s5_subheading_2": "School Benevolence",
+        "s5_body_text_4": "New shoes, camp scholarships, and holiday support reflect Bloom’s commitment to local children and families.",
+        "s5_subheading_3": "Wider Mission",
+        "s5_body_text_5": "Congregational generosity extends through UCC mission offerings, relief support, and partnerships for peace and justice.",
+        "s6_heading": "Find your place in a community of worship, welcome, and good works.",
+        "s6_body_text": "Whether you are searching for a church home, joining worship online, or looking for a community that values inclusion, thoughtful faith, and compassionate action, Bloom in the Desert welcomes you.",
+        "s6_link_url_get_directions_contact_info": "/connect/",
+        "s6_link_label": "Get Directions & Contact Info",
+        "s6_link_url_support_the_mission": "/donate/",
+        "s6_link_label_2": "Support the Mission"
+      }
+    },
+    {
+      "content_type_slug": "livestreams-page",
+      "slug": "livestreams",
+      "title": "Livestream & Archive",
+      "status": "published",
+      "data": {
+        "seo_title": "Livestream & Archive | Bloom in the Desert Ministries UCC",
+        "meta_description": "Watch Bloom in the Desert Ministries worship online every Sunday and explore a streamlined archive of past services, bulletins, and worship resources.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-livestream.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-livestream.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Livestream & Archive",
+        "s1_body_text_2": "Worship is live at 10:00 AM Pacific every Sunday, with archived services available for continued reflection throughout the week.",
+        "s2_body_text": "Worship Online",
+        "s2_heading": "Join worship live or revisit a recent service anytime.",
+        "s2_body_text_2": "Join Bloom for Sunday worship online, revisit recent services, and find bulletin resources in one place.",
+        "s3_body_text": "Video Archive",
+        "s3_heading": "Recent services and welcome videos.",
+        "s3_body_text_2": "Explore recent worship services and welcome videos from Bloom in the Desert Ministries.",
+        "s3_link_url_see_full_youtube_archive": "https://www.youtube.com/@BloomInTheDesert/videos",
+        "s3_link_label": "See Full YouTube Archive",
+        "s3_link_url_browse_all_bulletins": "/bulletins/",
+        "s3_link_label_2": "Browse All Bulletins"
+      }
+    },
+    {
+      "content_type_slug": "terms-page",
+      "slug": "terms",
+      "title": "Terms & Conditions",
+      "status": "published",
+      "data": {
+        "seo_title": "Terms & Conditions | Bloom in the Desert Ministries UCC",
+        "meta_description": "Review the terms and conditions for use of the Bloom in the Desert Ministries website and related content.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-resources.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-resources.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Terms & Conditions",
+        "s1_body_text_2": "Guidelines for using the Bloom in the Desert Ministries website, media, and contact features.",
+        "s2_subheading": "Use of this website",
+        "s2_body_text": "This website is provided to share information about Bloom in the Desert Ministries, its worship life, ministries, outreach, and resources. Content may be updated as schedules, programs, or church communications change.",
+        "s2_subheading_2": "Intellectual property",
+        "s2_body_text_2": "Unless otherwise noted, written content, design elements, and branded materials on this website are presented for informational use connected to the ministry of Bloom in the Desert.",
+        "s2_subheading_3": "External links",
+        "s2_body_text_3": "This website may link to third-party platforms including video channels, social media, giving platforms, and community resources. Bloom is not responsible for the content or policies of external websites.",
+        "s2_subheading_4": "Contact and updates",
+        "s2_body_text_4": "Questions about these terms may be directed to",
+        "s2_link_url_info_bloominthedesert_org": "mailto:info@bloominthedesert.org",
+        "s2_link_label": "info@bloominthedesert.org",
+        "s2_body_text_5": ". Continued use of the site indicates acceptance of these terms."
+      }
+    },
+    {
+      "content_type_slug": "resources-page",
+      "slug": "resources",
+      "title": "Links & Resources",
+      "status": "published",
+      "data": {
+        "seo_title": "Links & Resources | Bloom in the Desert Ministries UCC",
+        "meta_description": "Browse links and resources inspired by Bloom in the Desert Ministries, including faith resources, community support, planning tools, and justice-minded organizations.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-resources.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-resources.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Resources",
+        "s1_body_text_2": "Helpful faith-centered, community-oriented, and justice-minded resources connected to Bloom’s life and witness.",
+        "s2_heading": "Bloom-created and frequently referenced resources.",
+        "s2_body_text": "Bloom’s resource culture points people toward spiritual formation, practical planning, local interest, and organizations that reflect generosity, dignity, inclusion, and peace with justice.",
+        "s3_heading": "Explore Helpful Links & Resources",
+        "s3_body_text": "Faith-centered, community-oriented, and justice-minded organizations and tools connected to Bloom’s life and witness.",
+        "s3_subheading": "Faith & Scripture",
+        "s3_subheading_2": "Community Support & Advocacy",
+        "s3_subheading_3": "Justice, Learning & Reflection",
+        "s3_subheading_4": "Local & Bloom Resources",
+        "s3_subheading_5": "Daily Inspiration"
+      }
+    },
+    {
+      "content_type_slug": "about-page",
+      "slug": "about",
+      "title": "About Bloom in the Desert",
+      "status": "published",
+      "data": {
+        "seo_title": "About Bloom in the Desert | Bloom in the Desert Ministries UCC",
+        "meta_description": "Learn about Bloom in the Desert Ministries, an open and affirming United Church of Christ congregation in Palm Springs focused on welcome, spiritual growth, and compassionate service.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-about.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-about.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "About Bloom",
+        "s1_body_text_2": "A progressive Christian congregation shaped by extravagant welcome, thoughtful spirituality, and compassionate service.",
+        "s2_heading": "A loving, safe, inclusive faith community.",
+        "s2_body_text": "Bloom in the Desert Ministries worships weekly and connects daily with the community for good. The congregation’s vision emphasizes inclusion, emotional support, intellectual depth, integrity, and social responsibility. Its mission is guided by the teachings of Jesus Christ, gathering people to worship God, uplift one another, and work for peace and justice.",
+        "s2_subheading": "Core Values",
+        "s2_list_item": "Extravagant welcome",
+        "s2_list_item_2": "Covenantal community",
+        "s2_list_item_3": "Service and generosity",
+        "s2_list_item_4": "Listening for the still-speaking God",
+        "s2_list_item_5": "Thoughtful and inquisitive searching",
+        "s2_list_item_6": "Christian faithfulness and joy in life",
+        "s3_image": {
+          "url": "/assets/img/about.jpg",
+          "alt": "Congregation members by an Welcome sign."
+        },
+        "s3_heading": "Open and affirming in worship, policy, and community life.",
+        "s3_body_text": "Bloom welcomes people from diverse backgrounds and life experiences. The congregation’s identity is rooted in hospitality and a desire to create a place where people can grow in faith, be spiritually nourished, and engage the world with courage and compassion.",
+        "s3_link_url_explore_ministries": "/ministries/",
+        "s3_link_label": "Explore Ministries",
+        "s3_link_url_helpful_resources": "/resources/",
+        "s3_link_label_2": "Helpful Resources",
+        "s4_heading": "How Bloom lives out its mission.",
+        "s4_body_text": "Bloom’s life together includes worship, music, Bible study, book clubs, care ministries, practical service, and community partnerships that reflect a faith committed to love in action.",
+        "s4_subheading": "Worship",
+        "s4_body_text_2": "Gatherings designed to be reflective, welcoming, and grounded in progressive Christian faith.",
+        "s4_subheading_2": "Spiritual Formation",
+        "s4_body_text_3": "Study groups, shared learning, and meaningful conversation that encourage thoughtful searching.",
+        "s4_subheading_3": "Justice & Care",
+        "s4_body_text_4": "Generous engagement with neighbors through service, benevolence, and social witness.",
+        "s5_heading": "Experience the spirit of Bloom for yourself.",
+        "s5_body_text": "Join Sunday worship, watch online, or reach out with questions. There is room here for curiosity, compassion, and connection.",
+        "s5_link_url_plan_a_visit": "/connect/",
+        "s5_link_label": "Plan a Visit",
+        "s5_link_url_watch_online": "/livestreams/",
+        "s5_link_label_2": "Watch Online"
+      }
+    },
+    {
+      "content_type_slug": "connect-page",
+      "slug": "connect",
+      "title": "Connect With Bloom",
+      "status": "published",
+      "data": {
+        "seo_title": "Connect | Bloom in the Desert Ministries UCC",
+        "meta_description": "Find worship details, office information, contact options, and an accessible contact form for Bloom in the Desert Ministries in Palm Springs.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-connect.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-2.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Connect",
+        "s1_body_text_2": "Whether you plan to worship in person, watch online, or reach out during the week, Bloom welcomes your message and your visit.",
+        "s2_subheading": "Sunday Worship",
+        "s2_emphasis": "10:00 AM",
+        "s2_body_text": "Demuth Community Center",
+        "s2_body_text_2": "3601 E. Mesquite Ave",
+        "s2_body_text_3": "Palm Springs, CA 92264",
+        "s2_body_text_4": "Hospitality follows worship, making space for conversation, welcome, and community connection.",
+        "s2_subheading_2": "Office & Mailing Address",
+        "s2_body_text_5": "400 S. El Cielo Rd., Suite G",
+        "s2_body_text_6": "Palm Springs, CA 92262",
+        "s2_emphasis_2": "Phone:",
+        "s2_link_url_760_327_3802": "tel:17603273802",
+        "s2_link_label": "(760) 327-3802",
+        "s2_emphasis_3": "Email:",
+        "s2_link_url_info_bloominthedesert_org": "mailto:info@bloominthedesert.org",
+        "s2_link_label_2": "info@bloominthedesert.org",
+        "s2_emphasis_4": "Hours:",
+        "s2_body_text_7": "Tuesday through Thursday · Noon–5:00 PM",
+        "s3_heading": "Send a message.",
+        "s3_body_text": "Whether you have a question about worship, want to share a prayer request, or are interested in learning more about Bloom’s ministries and community, we’d love to hear from you. Fill out the form below or reach out to us by phone or email by using the form here.",
+        "s3_form_label": "Full name",
+        "s3_form_label_2": "Email address",
+        "s3_form_label_3": "Phone number",
+        "s3_form_label_4": "Topic",
+        "s3_form_label_5": "Message",
+        "s3_button_label": "Send Message"
+      }
+    },
+    {
+      "content_type_slug": "ministries-page",
+      "slug": "ministries",
+      "title": "Ministries That Help Bloom Flourish",
+      "status": "published",
+      "data": {
+        "seo_title": "Ministries | Bloom in the Desert Ministries UCC",
+        "meta_description": "Explore the ministry groups of Bloom in the Desert Ministries, including worship, welcome, education, nurture, social action, and community outreach in Palm Springs.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-ministries.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-ministries.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Ministries",
+        "s1_body_text_2": "From worship and nurture to education, outreach, and stewardship, Bloom’s ministry life invites everyone into meaningful participation.",
+        "s2_heading": "Our ministry groups.",
+        "s2_body_text": "Each ministry is shaped by coordinators and participants who identify needs, encourage involvement, and guide the shared work of the congregation.",
+        "s3_heading": "Social action and mission in real life.",
+        "s3_body_text": "Bloom’s outreach includes food bank outreach, Laundry Love, school partnerships, holiday gift support, and care for asylum-seeking families. These ministries reflect a faith that is compassionate, practical, and unafraid to stand for justice.",
+        "s3_subheading": "Food Bank Outreach",
+        "s3_body_text_2": "Supporting hunger relief through volunteer presence and coordinated giving.",
+        "s3_subheading_2": "Laundry Love",
+        "s3_body_text_3": "Helping underserved and unhoused residents with free washer and dryer access on a regular monthly rhythm.",
+        "s3_subheading_3": "Shoes for Students",
+        "s3_body_text_4": "Partnering locally so students can begin the school year with dignity and needed support.",
+        "s3_image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-7.jpg",
+          "alt": "Bloom ministry visual"
+        },
+        "s3_emphasis": "Ministry is shared work.",
+        "s3_body_text_5": "Every act of care, welcome, music, learning, or outreach becomes part of Bloom’s witness in the desert.",
+        "s4_heading": "Looking for a place to participate and belong?",
+        "s4_body_text": "Bloom offers many ways to serve, learn, build friendships, and help shape a welcoming congregation.",
+        "s4_link_url_connect_with_bloom": "/connect/",
+        "s4_link_label": "Connect With Bloom",
+        "s4_link_url_see_faqs": "/faq/",
+        "s4_link_label_2": "See FAQs"
+      }
+    },
+    {
+      "content_type_slug": "calendar-page",
+      "slug": "calendar",
+      "title": "Weekly Rhythm & Church Life",
+      "status": "published",
+      "data": {
+        "seo_title": "Calendar | Bloom in the Desert Ministries UCC",
+        "meta_description": "Explore the weekly worship rhythm and church life calendar for Bloom in the Desert Ministries in Palm Springs.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-calendar.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-9.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Calendar",
+        "s1_body_text_2": "Browse our church calendar to see our recurring worship, study, music, outreach, and seasonal gatherings.",
+        "s2_body_text": "Calendar",
+        "s2_heading": "A steady rhythm of worship, learning, and community care.",
+        "s2_body_text_2": "Bloom’s shared calendar includes weekly worship, study, service, fellowship, leadership rhythms, and special gatherings throughout the year. Here’s a clean overview of recurring events and featured dates.",
+        "s2_body_text_3": "Weekly Rhythm",
+        "s2_subheading": "Regular gatherings",
+        "s2_body_text_4": "These events appear to repeat regularly and form the core rhythm of community life.",
+        "s2_body_text_5": "Recurring Leadership & Monthly Life",
+        "s2_subheading_2": "Repeating events",
+        "s2_body_text_6": "These appear to recur on a monthly or regular leadership rhythm.",
+        "s2_body_text_7": "Featured Dates",
+        "s2_subheading_3": "Special events",
+        "s2_body_text_8": "These are one-time or featured events visible in the month you shared."
+      }
+    },
+    {
+      "content_type_slug": "privacy-policy-page",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "status": "published",
+      "data": {
+        "seo_title": "Privacy Policy | Bloom in the Desert Ministries UCC",
+        "meta_description": "Read the privacy policy for Bloom in the Desert Ministries and how website information may be collected and used.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-connect.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/placeholders/page-connect.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Privacy Policy",
+        "s1_body_text_2": "Bloom in the Desert Ministries values your trust and handles website information with care and respect.",
+        "s2_subheading": "Information we collect",
+        "s2_body_text": "When you contact Bloom, sign up for updates, or interact with forms on this website, information such as your name, email address, phone number, and message details may be collected to respond to your request or provide relevant communication.",
+        "s2_subheading_2": "How information is used",
+        "s2_body_text_2": "Information is used to respond to inquiries, send requested updates, improve the website experience, and support ministry-related communication. Bloom does not sell personal information.",
+        "s2_subheading_3": "Website analytics and embedded media",
+        "s2_body_text_3": "The website may use standard analytics, social media links, and video embeds that collect limited technical information according to their own privacy practices.",
+        "s2_subheading_4": "Your choices",
+        "s2_body_text_4": "You may request updates or removal from communication lists by contacting the church office at",
+        "s2_link_url_info_bloominthedesert_org": "mailto:info@bloominthedesert.org",
+        "s2_link_label": "info@bloominthedesert.org",
+        "s2_body_text_5": "."
+      }
+    },
+    {
+      "content_type_slug": "faq-page",
+      "slug": "faq",
+      "title": "Frequently Asked Questions",
+      "status": "published",
+      "data": {
+        "seo_title": "FAQs | Bloom in the Desert Ministries UCC",
+        "meta_description": "Read frequently asked questions about worship times, location, online services, office hours, and inclusive community life at Bloom in the Desert Ministries.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-connect.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-2.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "FAQs",
+        "s1_body_text_2": "Answers to common questions about worship, location, online participation, office hours, and life at Bloom."
+      }
+    },
+    {
+      "content_type_slug": "donate-page",
+      "slug": "donate",
+      "title": "Support Bloom’s Mission",
+      "status": "published",
+      "data": {
+        "seo_title": "Give | Bloom in the Desert Ministries UCC",
+        "meta_description": "Support Bloom in the Desert Ministries through secure giving that strengthens worship, outreach, and community care.",
+        "social_image": {
+          "url": "https://bloominthedesert.org/assets/img/placeholders/page-donate.jpg",
+          "alt": "Bloom in the Desert Ministries UCC social image"
+        },
+        "s1_image": {
+          "url": "/assets/img/Bloom-in-the-Desert-Ministries-Palm-Springs-18.jpg",
+          "alt": ""
+        },
+        "s1_body_text": "Give",
+        "s1_body_text_2": "Giving strengthens worship, compassionate outreach, spiritual growth, and Bloom’s faithful presence in the community.",
+        "s2_body_text": "Give Online",
+        "s2_heading": "Support Bloom’s mission with secure online giving.",
+        "s2_body_text_2": "Your generosity helps sustain worship, compassionate outreach, community care, spiritual formation, and Bloom’s faithful presence in Palm Springs and beyond.",
+        "s2_link_url_questions_about_giving": "/connect/",
+        "s2_link_label": "Questions About Giving",
+        "s2_body_text_3": "Secure giving is processed through Bloom’s online giving provider."
+      }
+    }
+  ],
+  "menus": [
+    {
+      "slug": "desktop-home",
+      "label": "Desktop · Home",
+      "items": [
+        {
+          "id": "desktop-home-1",
+          "label": "Home",
+          "url": "/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "slug": "explore-navigation",
+      "label": "Desktop · Explore dropdown",
+      "items": [
+        {
+          "id": "explore-navigation-1",
+          "label": "About Bloom",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "id": "explore-navigation-2",
+          "label": "Ministries",
+          "url": "/ministries/",
+          "target": "_self"
+        },
+        {
+          "id": "explore-navigation-3",
+          "label": "Links & Resources",
+          "url": "/resources/",
+          "target": "_self"
+        },
+        {
+          "id": "explore-navigation-4",
+          "label": "Livestream & Archive",
+          "url": "/livestreams/",
+          "target": "_self"
+        },
+        {
+          "id": "explore-navigation-5",
+          "label": "Calendar",
+          "url": "/calendar/",
+          "target": "_self"
+        },
+        {
+          "id": "explore-navigation-6",
+          "label": "FAQs",
+          "url": "/faq/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "slug": "desktop-links",
+      "label": "Desktop · Primary links",
+      "items": [
+        {
+          "id": "desktop-links-1",
+          "label": "Connect",
+          "url": "/connect/",
+          "target": "_self"
+        },
+        {
+          "id": "desktop-links-2",
+          "label": "Give",
+          "url": "/donate/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "slug": "mobile-navigation",
+      "label": "Mobile · Main menu",
+      "items": [
+        {
+          "id": "mobile-navigation-1",
+          "label": "Home",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-2",
+          "label": "About",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-3",
+          "label": "Ministries",
+          "url": "/ministries/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-4",
+          "label": "Resources",
+          "url": "/resources/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-5",
+          "label": "Livestreams",
+          "url": "/livestreams/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-6",
+          "label": "Calendar",
+          "url": "/calendar/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-7",
+          "label": "Connect",
+          "url": "/connect/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-8",
+          "label": "FAQs",
+          "url": "/faq/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-9",
+          "label": "Give",
+          "url": "/donate/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-10",
+          "label": "Privacy Policy",
+          "url": "/privacy-policy/",
+          "target": "_self"
+        },
+        {
+          "id": "mobile-navigation-11",
+          "label": "Terms & Conditions",
+          "url": "/terms/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "slug": "footer-navigation",
+      "label": "Footer · Explore",
+      "items": [
+        {
+          "id": "footer-navigation-1",
+          "label": "About Bloom",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "id": "footer-navigation-2",
+          "label": "Ministries",
+          "url": "/ministries/",
+          "target": "_self"
+        },
+        {
+          "id": "footer-navigation-3",
+          "label": "Resources",
+          "url": "/resources/",
+          "target": "_self"
+        },
+        {
+          "id": "footer-navigation-4",
+          "label": "Livestreams",
+          "url": "/livestreams/",
+          "target": "_self"
+        },
+        {
+          "id": "footer-navigation-5",
+          "label": "FAQs",
+          "url": "/faq/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "slug": "footer-legal",
+      "label": "Footer · Legal",
+      "items": [
+        {
+          "id": "footer-legal-1",
+          "label": "Privacy Policy",
+          "url": "/privacy-policy/",
+          "target": "_self"
+        },
+        {
+          "id": "footer-legal-2",
+          "label": "Terms & Conditions",
+          "url": "/terms/",
+          "target": "_self"
+        }
+      ]
+    }
+  ],
+  "taxonomies": [],
+  "entry_views": [],
+  "list_views": []
+}

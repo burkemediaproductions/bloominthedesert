@@ -1,0 +1,31 @@
+name: Bloom YouTube archive sync
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bloom-youtube-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: ${{ vars.YOUTUBE_SYNC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/sync-youtube.mjs
+        env:
+          SERVICEUP_API_BASE: https://serviceup-shared-api.onrender.com
+          SERVICEUP_TENANT: bloominthedesert
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          YOUTUBE_SYNC_EMAIL: ${{ secrets.YOUTUBE_SYNC_EMAIL }}
+          YOUTUBE_SYNC_PASSWORD: ${{ secrets.YOUTUBE_SYNC_PASSWORD }}
+          YOUTUBE_SYNC_APPLY: ${{ vars.YOUTUBE_SYNC_APPLY }}
+          YOUTUBE_AUTO_PUBLISH: ${{ vars.YOUTUBE_AUTO_PUBLISH }}
+          YOUTUBE_MAX_PAGES: '5'
