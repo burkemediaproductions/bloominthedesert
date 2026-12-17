@@ -1,3 +1,4 @@
+import {organizationProfile} from './organization-profile.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -102,7 +103,10 @@ for(const menu of seed.menus){
 }
 const rows=t=>groups.get(t)||[];
 const record=(t,s)=>rows(t).find(e=>e.slug===s);
-const schedule=churchSchedule(record,record('site-information','bloom')?.data||{});
+const shared=record('site-information','bloom')?.data||{};
+const org=mode==='local'?null:organizationProfile(await get('/api/public/organization-profile'),shared);
+const schedule=churchSchedule(record,org?{...shared,...org.values,worshipCity:org.worshipCity,profileConfigured:true}:shared);
+const faqAnswer=e=>org?.faq[e.slug]||schedule.faqAnswer(e);
 // Fixed ServiceUp Panels preserve the approved HTML section structure. Fail
 // closed when a required page is unpublished or its template has been changed.
 const panelConfig=seed.content_types.find(t=>t.slug==='page').fields.find(f=>f.key==='panels').config;
@@ -161,7 +165,7 @@ function block(name,route){
   if(name==='community-dots')return galleries('home-community').map((_,i)=>'<button'+(!i?' class="active"':'')+' type="button" aria-label="Go to slide '+(i+1)+'"></button>').join('');
   if(name==='ministries'||name==='home-ministries'){const home=name==='home-ministries';return sorted('ministries',e=>!home||e.data.show_on_home===true,home?'home_order':'sort_order').map(e=>'<article class="card reveal">'+(home?'<span class="icon-pill">'+esc(e.data.icon)+'</span>':'')+'<h3>'+esc(e.title)+'</h3><p>'+esc(home?e.data.summary:e.data.body)+'</p></article>').join('')||empty('Contact Bloom to learn more about ministry opportunities.');}
   if(name==='staff')return sorted('staff').map(e=>'<div class="container two-col" style="margin-top:4rem;"><div class="reveal" style="margin:auto;border-radous:8px;overflow:hidden;max-width:400px;">'+(media(e.data.image,true)?img(e.data.image):'')+'</div><div class="section-heading reveal"><h2>'+esc(e.title)+'</h2>'+rich(e.data.body)+'</div></div>').join('');
-  if(name==='faqs')return sorted('faqs').map(e=>'<article class="faq-item reveal"><h3>'+esc(e.title)+'</h3><p>'+esc(schedule.faqAnswer(e))+'</p></article>').join('')||empty('Contact Bloom with any questions.');
+  if(name==='faqs')return sorted('faqs').map(e=>'<article class="faq-item reveal"><h3>'+esc(e.title)+'</h3><p>'+esc(faqAnswer(e))+'</p></article>').join('')||empty('Contact Bloom with any questions.');
   if(name.startsWith('events-')){
     const group=name.slice(7);return sorted('events',e=>e.data.group===group).map(schedule.event).map(e=>{
       const d=e.data,time=d.time?'<p><strong>'+esc(d.time_label||'Time:')+'</strong> '+esc(d.time)+'</p>':'';
@@ -179,7 +183,7 @@ function block(name,route){
   }
   if(name==='bulletin-actions')return '<div class="bulletin-actions reveal">'+(bulletins[0]?link(media(bulletins[0].data.pdf),'Download Latest Sunday Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"'):'')+link('/bulletins/','See All Bulletins','button button-light')+'</div>';
   if(name==='featured-video'){
-    if(!featured)return '<div class="card">'+link('https://www.youtube.com/@BloomInTheDesert','Watch Bloom on YouTube','button button-primary')+'</div>';
+    if(!featured)return '<div class="card">'+(org&&!org.youtube?'Contact Bloom for worship videos.':link(org?.youtube||'https://www.youtube.com/@BloomInTheDesert','Watch Bloom on YouTube','button button-primary'))+'</div>';
     const e=featured,d=e.data,b=bullet(e);return '<div class="featured-video-shell reveal"><div class="featured-video-frame"><iframe src="https://www.youtube.com/embed/'+esc(d.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-video-copy"><p class="livestream-label">Featured Service</p><h3>'+esc(vtitle(e))+'</h3><p>'+esc(d.summary||'Join Bloom in worship online and revisit the featured service at your convenience.')+'</p><div class="cluster">'+link(youtube(e),'Watch on YouTube','button button-primary',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Open Bulletin','button button-outline'):'')+detailLink(e,'livestreams')+'</div></div></div>';
   }
   if(name==='videos')return videos.map(e=>{
@@ -198,12 +202,14 @@ function renderSlots(template,route){
     if(b.mode==='native-title')return esc(r.title);
     const data=b.panel?panel(b.slug,b.panel):r.data;
     if(!data||!(b.key in data))throw Error('Missing field '+b.type+'/'+b.slug+'.'+(b.panel?b.panel+'.':'')+b.key);
-    const v=data[b.key];
+    const v=org?org.value(b,data[b.key]):data[b.key];
     if(b.mode==='media')return esc(media(v));
     if(b.mode==='absolute-media')return esc(new URL(media(v),site).href);
     if(b.mode==='alt')return esc(alt(v));
-    if(b.mode==='url')return esc(url(v));
-    return esc(b.schedule_prose?schedule.text(v,b.schedule_prose):v);
+    if(b.mode==='url')return esc(url(v,{optional:!!org}));
+    let rendered=b.schedule_prose?schedule.text(v,b.schedule_prose):v;
+    if(org && b.slug==='home' && b.key==='s1_text_4') rendered=String(rendered).replace('Demuth Community Center',org.worshipPlace||'Worship online or contact Bloom for the location');
+    return esc(rendered);
   }).replace(/<!--BLOOM:([\w-]+)-->/g,(_,name)=>block(name,route));
 }
 const out=path.resolve(ROOT,process.env.BLOOM_OUTPUT||'dist');
@@ -217,21 +223,33 @@ let frame;
 for(const [page,rel] of Object.entries(routes)){
   const route=routeFor(page); let html=await fs.readFile(path.join(ROOT,'templates',page+'.html'),'utf8');
   html=renderSlots(html,route);
+  if(org){
+    // Remove empty profile links rather than exposing stale contact details.
+    html=html.replace(/<a\b[^>]*href=""[^>]*>[\s\S]*?<\/a>/gi,'');
+    if(page==='home'){
+      html=html.replace(/<div class="map-embed">[\s\S]*?<\/div>/,m=>org.worshipAddress
+        ? m.replace(/src="[^"]*"/,'src="'+esc('https://maps.google.com/maps?q='+encodeURIComponent(org.worshipAddress)+'&output=embed')+'"').replace('<iframe ','<iframe title="Worship location map" ')
+        : '');
+    }
+  }
   if(page!=='404'){
     const p=record('page',page).data;const sc=await read('templates/'+page+'.schema.json');
     const shared=record('site-information','bloom').data;
     for(const node of sc['@graph']||[]){
+      if(org && node['@type']==='WebSite') node.name=org.name||undefined;
       if(node['@type']==='WebPage'){node.name=p.seo_title;node.description=p.meta_description;}
       if(node['@type']==='Organization'){
         if(node.logo)node.logo.url=new URL(media(shared.header_image),site).href;
         node.email=shared.header_link_url_info_bloominthedesert_org.replace(/^mailto:/,'');
         node.telephone=shared.header_link_url_760_327_3802.replace(/^tel:/,'');
+        if(org)Object.assign(node,org.schema);
       }
     }
-    if(page==='faq')sc.mainEntity=sorted('faqs').map(e=>({'@type':'Question',name:e.title,acceptedAnswer:{'@type':'Answer',text:schedule.faqAnswer(e)}}));
+    if(page==='faq')sc.mainEntity=sorted('faqs').map(e=>({'@type':'Question',name:e.title,acceptedAnswer:{'@type':'Answer',text:faqAnswer(e)}}));
     html=html.replace('BLOOM_SCHEMA',()=>schemaJson(sc));
     sitePaths.push(route);
   }
+  if(page==='404'&&org)html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>'<script type="application/ld+json">'+schemaJson({'@context':'https://schema.org','@type':'Organization',...org.schema})+'</script>');
   if(page==='home'){
     // If optional media collections are empty, remove the slider shell to prevent an empty gallery / JS crash.
     if(!galleries('home-community').length)html=html.replace(/<!--GALLERY_START-->[\s\S]*?<!--GALLERY_END-->/, '');

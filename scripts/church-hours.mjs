@@ -34,11 +34,11 @@ export function churchSchedule(record,shared){
   const w=read('worship'),o=read('office');
   const wLabel=w.days.list+' Worship',wFull=formatTime(w.start),wShort=formatTime(w.start,{short:true});
   const oStart=formatTime(o.start,{noon:true}),oEnd=formatTime(o.end),oRange=oStart+'–'+oEnd;
-  const place=String(shared.footer_body_text_3||'').trim();
+  const place=String(shared.footer_body_text_3||'').trim() || (shared.profileConfigured?'our worship location':'');
   if(!place)throw Error('Missing worship location in Site Information');
   const scheduled={
     worship_label:wLabel,worship_label_colon:wLabel+':',
-    header_schedule:wFull+' at '+place+' · Palm Springs',
+    header_schedule:wFull+' at '+place+(shared.profileConfigured?(shared.worshipCity?' · '+shared.worshipCity:''):' · Palm Springs'),
     worship_full:wFull,worship_short:wShort,worship_badge:wLabel+' · '+wShort,
     office_days_short:o.days.short,
     office_home:oStart+' to '+formatTime(o.end,{short:true,lower:true}),

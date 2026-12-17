@@ -9,6 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const manifest=JSON.parse(await readFile(path.join(root,'content/tenant-import.json'),'utf8'));
 const data=structuredClone(manifest);
 let fail=false,omit=false;
+let profile={updated_at:null};
 const requestedTypes=new Set();
 const sourceRoutes=JSON.parse(await readFile(path.join(root,'content/routes.json'),'utf8'));
 const server=createServer((req,res)=>{
@@ -19,6 +20,7 @@ const server=createServer((req,res)=>{
     if(fail&&t==='page'){code=503;body={error:'mock unavailable'};}
     else if(omit&&['gallery-images','worship-videos','bulletins','announcements'].includes(t)){code=404;body={error:'mock missing'};}
     else body=data.entries.filter(x=>x.content_type_slug===t);
+  }else if(req.url==='/api/public/organization-profile'){body={profile};
   }else if(req.url.startsWith('/api/public/menu/')){
     const m=data.menus.find(x=>x.slug===req.url.split('/').at(-1));if(m)body={items:m.items};else code=404;
   }else code=404;
@@ -78,6 +80,13 @@ test('CMS build: page fields, menu, gallery, drafts and new record, full details
     const oldPanels=home.data.panels;home.data.panels={...oldPanels,panels:[]};
     result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);
     home.data.panels=oldPanels;home.status='draft';result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);
-    home.status='published';result=await run({BLOOM_NOINDEX:'true'});assert.equal(result.code,0,result.log);assert.ok((await file('index.html')).includes('noindex,nofollow'));assert.ok((await file('robots.txt')).includes('Disallow: /'));
+    home.status='published';
+    profile={updated_at:'2026-12-17',display_name:'Bloom Test',phone_numbers:[{value:'555-555-1234'}],email_addresses:[{value:'test@bloom.example'}],addresses:[{label:'Worship - Test Hall',street:'123 Test St',city:'Palm Springs',region:'CA',postal_code:'92264'}],websites:[{url:'https://bloominthedesert.org'}],social_profiles:[]};
+    result=await run();assert.equal(result.code,0,result.log);const updated=await file('index.html');
+    assert.ok(updated.includes('Test Hall'));assert.ok(updated.includes('555-555-1234'));assert.ok(updated.includes('test@bloom.example'));assert.ok(updated.includes('123%20Test%20St'));assert.ok(!(await file('connect/index.html')).includes('400 S. El Cielo'));
+    profile.phone_numbers=[];profile.email_addresses=[];profile.addresses=[];
+    result=await run();assert.equal(result.code,0,result.log);const privateHtml=await file('index.html');
+    assert.ok(!privateHtml.includes('7603273802'));assert.ok(!privateHtml.includes('info@bloominthedesert.org'));assert.ok(!privateHtml.includes('map-embed'));assert.ok(!privateHtml.includes('3601 E. Mesquite'));
+    result=await run({BLOOM_NOINDEX:'true'});assert.equal(result.code,0,result.log);assert.ok((await file('index.html')).includes('noindex,nofollow'));assert.ok((await file('robots.txt')).includes('Disallow: /'));
   }finally{server.close();await rm(path.join(root,'test-dist'),{recursive:true,force:true});await rm(path.join(root,'test-dist-staging'),{recursive:true,force:true});}
 });
