@@ -17,7 +17,7 @@ const server=createServer((req,res)=>{
   if(req.url.startsWith('/api/content/')){
     const t=req.url.split('/').at(-1);requestedTypes.add(t);
     if(fail&&t==='page'){code=503;body={error:'mock unavailable'};}
-    else if(omit&&['gallery-images','worship-videos','bulletins'].includes(t)){code=404;body={error:'mock missing'};}
+    else if(omit&&['gallery-images','worship-videos','bulletins','announcements'].includes(t)){code=404;body={error:'mock missing'};}
     else body=data.entries.filter(x=>x.content_type_slug===t);
   }else if(req.url.startsWith('/api/public/menu/')){
     const m=data.menus.find(x=>x.slug===req.url.split('/').at(-1));if(m)body={items:m.items};else code=404;
@@ -46,19 +46,35 @@ test('CMS build: page fields, menu, gallery, drafts and new record, full details
     const photo=data.entries.find(e=>e.content_type_slug==='gallery-images'&&e.data.gallery==='home-hero');photo.data.image={publicUrl:'https://example.com/test-photo.jpg',alt:'Test alt'};
     data.menus.find(x=>x.slug==='desktop-home').items[0].label='Test menu';
     data.entries.push({content_type_slug:'faqs',slug:'test-new',title:'Test published FAQ',status:'published',data:{answer:'Test full answer',sort_order:50}},{content_type_slug:'faqs',slug:'test-draft',title:'PRIVATE_DRAFT_TEST',status:'draft',data:{answer:'Private',sort_order:1}},{content_type_slug:'resources',slug:'new-detail',title:'Test detail',status:'published',data:{category:'featured',url:'',summary:'PREVIEW_ONLY',body:'<p>COMPLETE_BODY</p><script>PRIVATE_SCRIPT</script><a href="javascript:alert(1)">bad link</a>',sort_order:10}},{content_type_slug:'bulletins',slug:'test-bulletin',title:'Test bulletin',status:'published',data:{service_date:'2026-12-13',pdf:{publicUrl:'https://example.com/test.pdf'},summary:'Bulletin summary only',body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Bulletin FULL NOTES <script>',marks:[{type:'bold'}]},{type:'text',text:' safe link',marks:[{type:'link',attrs:{href:'https://example.com/'}}]},{type:'text',text:' unsafe link',marks:[{type:'link',attrs:{href:'javascript:alert(1)'}}]}]}]}}},{content_type_slug:'bulletins',slug:'draft-bulletin',title:'PRIVATE_BULLETIN',status:'draft',data:{service_date:'2026-12-20',pdf:{publicUrl:'https://example.com/private.pdf'}}});
+    const announcement=data.entries.find(e=>e.content_type_slug==='announcements'&&e.slug==='community-connection');
+    announcement.data.summary='UPDATED COMMUNITY ANNOUNCEMENT';
+    data.entries.push({content_type_slug:'announcements',slug:'new-event-note',title:'NEW ANNOUNCEMENT',status:'published',data:{summary:'New public details',link_url:'/calendar/',link_label:'See calendar',sort_order:1}},{content_type_slug:'announcements',slug:'private-note',title:'PRIVATE_ANNOUNCEMENT',status:'draft',data:{summary:'Private',sort_order:0}});
+    const worship=data.entries.find(e=>e.content_type_slug==='church-hours'&&e.slug==='worship');
+    const office=data.entries.find(e=>e.content_type_slug==='church-hours'&&e.slug==='office');
+    worship.data.start_time.time='11:15';worship.data.end_time.time='12:15';
+    office.data.days=['Monday','Tuesday'];office.data.start_time.time='13:00';office.data.end_time.time='17:30';
     let result=await run();assert.equal(result.code,0,result.log);
     for(const rel of Object.values(sourceRoutes))assert.ok((await file(rel)).includes('<!doctype html>'));
     const h=await file('index.html');assert.ok(h.includes('Test H1 &amp; &lt;script&gt;'));assert.ok(h.includes('A test body &lt;script&gt;'));assert.ok(h.includes('test-photo.jpg'));assert.ok(h.includes('Test alt'));assert.ok(h.includes('Test menu'));assert.ok(requestedTypes.has('page'));assert.ok([...requestedTypes].every(t=>!t.endsWith('-page')));
+    assert.ok(h.includes('UPDATED COMMUNITY ANNOUNCEMENT'));assert.ok(h.includes('NEW ANNOUNCEMENT'));assert.ok(h.indexOf('NEW ANNOUNCEMENT')<h.indexOf('UPDATED COMMUNITY ANNOUNCEMENT'));assert.ok(h.includes('>See calendar</a>'));assert.ok(!h.includes('PRIVATE_ANNOUNCEMENT'));
+    assert.ok(h.includes('11:15 AM at Demuth Community Center'));assert.ok(h.includes('Demuth Community Center · 11:15 AM'));assert.ok(h.includes('Sunday Worship · 11:15 AM'));assert.ok(h.includes('1 PM to 5:30 pm'));assert.ok(h.includes('Mon–Tue · 1:00 PM–5:30 PM'));
+    assert.ok((await file('connect/index.html')).includes('Monday through Tuesday · 1:00 PM–5:30 PM'));
+    assert.ok((await file('livestreams/index.html')).includes('at 11:15 AM Pacific every Sunday'));
+    assert.ok((await file('calendar/index.html')).includes('9:45 AM listing time / worship centered at 11:15 AM'));
+    assert.ok((await file('calendar/index.html')).includes('Monday–Tuesday, 1:00 PM to 5:30 PM'));
     const aboutHtml=await file('about/index.html');assert.ok(aboutHtml.includes('panel-hero.jpg'));assert.ok(aboutHtml.includes('Panel hero alt'));assert.ok(!h.includes('BLOOM_SLOT_'));
-    const faq=await file('faq/index.html');assert.ok(faq.includes('Test published FAQ'));assert.ok(!faq.includes('PRIVATE_DRAFT_TEST'));
+    const faq=await file('faq/index.html');assert.ok(faq.includes('Test published FAQ'));assert.ok(!faq.includes('PRIVATE_DRAFT_TEST'));assert.ok(faq.includes('Every Sunday from 11:15 AM to 12:15 PM'));assert.ok(faq.includes('Monday through Tuesday from 1:00 PM to 5:30 PM'));assert.ok(faq.includes('FAQPage'));
     const listing=await file('resources/index.html'),detail=await file('resources/new-detail/index.html');assert.ok(listing.includes('PREVIEW_ONLY'));assert.ok(!listing.includes('COMPLETE_BODY'));assert.ok(detail.includes('COMPLETE_BODY'));assert.ok(!detail.includes('PRIVATE_SCRIPT'));assert.ok(!detail.includes('javascript:'));
     assert.ok((await file('livestreams/index.html')).includes('test.pdf'));const archive=await file('bulletins/index.html');assert.ok(archive.includes('Test bulletin'));assert.ok(archive.includes('Sunday Bulletins Test'));assert.ok(archive.includes('Bulletins SEO Test'));assert.ok(archive.includes('Bulletin panel introduction'));assert.ok(archive.includes('Bulletin summary only'));assert.ok(!archive.includes('FULL NOTES'));assert.ok(!archive.includes('PRIVATE_BULLETIN'));
     const bulletinDetail=await file('bulletins/test-bulletin/index.html');assert.ok(bulletinDetail.includes('<strong>Bulletin FULL NOTES &lt;script&gt;</strong>'));assert.ok(!bulletinDetail.includes('javascript:'));
     assert.ok((await file('_redirects')).includes('/wpstream/videos/ /livestreams/ 301'));
     assert.ok((await file('sitemap.xml')).includes('/resources/new-detail/'));
-    omit=true;result=await run();assert.equal(result.code,0,result.log);assert.ok(!(await file('index.html')).includes('id="community-slider"'));assert.ok((await file('livestreams/index.html')).includes('Visit Bloom on YouTube'));
+    omit=true;result=await run();assert.equal(result.code,0,result.log);assert.ok(!(await file('index.html')).includes('id="community-slider"'));assert.ok((await file('livestreams/index.html')).includes('Visit Bloom on YouTube'));assert.ok(!(await file('index.html')).includes('This Week at Bloom'));
     const last=await file('index.html');fail=true;result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);
     fail=false;omit=false;
+    worship.status='draft';result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);worship.status='published';
+    office.data.end_time.time='10:00';result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);office.data.end_time.time='17:30';
+
     const oldPanels=home.data.panels;home.data.panels={...oldPanels,panels:[]};
     result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);
     home.data.panels=oldPanels;home.status='draft';result=await run();assert.notEqual(result.code,0);assert.equal(await file('index.html'),last);

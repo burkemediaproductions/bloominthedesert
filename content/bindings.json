@@ -1,15 +1,11 @@
 {
   "BLOOM_SLOT_00000_END": {
-    "type": "site-information",
-    "slug": "bloom",
-    "key": "header_emphasis",
-    "mode": "text"
+    "mode": "schedule",
+    "key": "worship_label_colon"
   },
   "BLOOM_SLOT_00001_END": {
-    "type": "site-information",
-    "slug": "bloom",
-    "key": "header_body_text",
-    "mode": "text"
+    "mode": "schedule",
+    "key": "header_schedule"
   },
   "BLOOM_SLOT_00002_END": {
     "type": "site-information",
@@ -150,16 +146,12 @@
     "mode": "text"
   },
   "BLOOM_SLOT_00025_END": {
-    "type": "site-information",
-    "slug": "bloom",
-    "key": "footer_emphasis",
-    "mode": "text"
+    "mode": "schedule",
+    "key": "worship_label"
   },
   "BLOOM_SLOT_00026_END": {
-    "type": "site-information",
-    "slug": "bloom",
-    "key": "footer_body_text_2",
-    "mode": "text"
+    "mode": "schedule",
+    "key": "worship_full"
   },
   "BLOOM_SLOT_00027_END": {
     "type": "site-information",
@@ -192,10 +184,8 @@
     "mode": "text"
   },
   "BLOOM_SLOT_00032_END": {
-    "type": "site-information",
-    "slug": "bloom",
-    "key": "footer_body_text_7",
-    "mode": "text"
+    "mode": "schedule",
+    "key": "office_footer"
   },
   "BLOOM_SLOT_00033_END": {
     "type": "site-information",
@@ -342,11 +332,8 @@
     "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00056_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_text",
-    "mode": "text",
-    "panel": "bloom-home-s1"
+    "mode": "schedule",
+    "key": "worship_badge"
   },
   "BLOOM_SLOT_00057_END": {
     "type": "page",
@@ -359,55 +346,6 @@
     "type": "page",
     "slug": "home",
     "key": "s1_text_3",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00059_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_heading",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00060_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_emphasis",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00061_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_text_4",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00062_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_emphasis_2",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00063_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_text_5",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00064_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_emphasis_3",
-    "mode": "text",
-    "panel": "bloom-home-s1"
-  },
-  "BLOOM_SLOT_00065_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s1_text_6",
     "mode": "text",
     "panel": "bloom-home-s1"
   },
@@ -521,7 +459,8 @@
     "slug": "home",
     "key": "s3_body_text_3",
     "mode": "text",
-    "panel": "bloom-home-s3"
+    "panel": "bloom-home-s3",
+    "schedule_prose": "home"
   },
   "BLOOM_SLOT_00082_END": {
     "type": "page",
@@ -615,11 +554,8 @@
     "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00095_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s5_emphasis",
-    "mode": "text",
-    "panel": "bloom-home-s5"
+    "mode": "schedule",
+    "key": "worship_short"
   },
   "BLOOM_SLOT_00096_END": {
     "type": "page",
@@ -629,25 +565,16 @@
     "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00097_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s5_emphasis_2",
-    "mode": "text",
-    "panel": "bloom-home-s5"
+    "mode": "schedule",
+    "key": "office_days_short"
   },
   "BLOOM_SLOT_00098_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s5_text_2",
-    "mode": "text",
-    "panel": "bloom-home-s5"
+    "mode": "schedule",
+    "key": "office_home"
   },
   "BLOOM_SLOT_00099_END": {
-    "type": "page",
-    "slug": "home",
-    "key": "s5_text_3",
-    "mode": "text",
-    "panel": "bloom-home-s5"
+    "mode": "schedule",
+    "key": "office_home_description"
   },
   "BLOOM_SLOT_00100_END": {
     "type": "page",
@@ -839,7 +766,8 @@
     "slug": "livestreams",
     "key": "s1_body_text_2",
     "mode": "text",
-    "panel": "bloom-livestreams-s1"
+    "panel": "bloom-livestreams-s1",
+    "schedule_prose": "livestream"
   },
   "BLOOM_SLOT_00129_END": {
     "type": "page",
@@ -1645,18 +1573,12 @@
     "panel": "bloom-connect-s1"
   },
   "BLOOM_SLOT_00250_END": {
-    "type": "page",
-    "slug": "connect",
-    "key": "s2_subheading",
-    "mode": "text",
-    "panel": "bloom-connect-s2"
+    "mode": "schedule",
+    "key": "worship_label"
   },
   "BLOOM_SLOT_00251_END": {
-    "type": "page",
-    "slug": "connect",
-    "key": "s2_emphasis",
-    "mode": "text",
-    "panel": "bloom-connect-s2"
+    "mode": "schedule",
+    "key": "worship_full"
   },
   "BLOOM_SLOT_00252_END": {
     "type": "page",
@@ -1757,11 +1679,8 @@
     "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00266_END": {
-    "type": "page",
-    "slug": "connect",
-    "key": "s2_body_text_7",
-    "mode": "text",
-    "panel": "bloom-connect-s2"
+    "mode": "schedule",
+    "key": "office_connect"
   },
   "BLOOM_SLOT_00267_END": {
     "type": "page",

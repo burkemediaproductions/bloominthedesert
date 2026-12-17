@@ -272,15 +272,6 @@
                     "field_key": "s1_link_label_2"
                   },
                   {
-                    "key": "s1_text",
-                    "label": "Text",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_text"
-                  },
-                  {
                     "key": "s1_text_2",
                     "label": "Text (2)",
                     "type": "text",
@@ -297,72 +288,9 @@
                     "help_text": "",
                     "config": {},
                     "field_key": "s1_text_3"
-                  },
-                  {
-                    "key": "s1_heading",
-                    "label": "Heading",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_heading"
-                  },
-                  {
-                    "key": "s1_emphasis",
-                    "label": "Emphasis",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_emphasis"
-                  },
-                  {
-                    "key": "s1_text_4",
-                    "label": "Text (4)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_text_4"
-                  },
-                  {
-                    "key": "s1_emphasis_2",
-                    "label": "Emphasis (2)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_emphasis_2"
-                  },
-                  {
-                    "key": "s1_text_5",
-                    "label": "Text (5)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_text_5"
-                  },
-                  {
-                    "key": "s1_emphasis_3",
-                    "label": "Emphasis (3)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_emphasis_3"
-                  },
-                  {
-                    "key": "s1_text_6",
-                    "label": "Text (6)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s1_text_6"
                   }
                 ],
-                "description": "Slideshow photos come from Gallery photos (home-hero). The page title is the main heading."
+                "description": "Slideshow photos come from Gallery photos (home-hero). The page title is the main heading. Regular service/office times come from Church Hours; weekly announcements come from Announcements."
               },
               {
                 "key": "bloom-home-s2",
@@ -518,7 +446,7 @@
                     "label": "Body text (3)",
                     "type": "textarea",
                     "required": false,
-                    "help_text": "",
+                    "help_text": "The standard worship time phrase is resolved from Church Hours when published. For new schedule references use {{worship_time}} (time) and {{worship_days}} (weekday names).",
                     "config": {},
                     "field_key": "s3_body_text_3"
                   },
@@ -654,15 +582,6 @@
                     "field_key": "s5_body_text_2"
                   },
                   {
-                    "key": "s5_emphasis",
-                    "label": "Emphasis",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s5_emphasis"
-                  },
-                  {
                     "key": "s5_text",
                     "label": "Text",
                     "type": "text",
@@ -670,33 +589,6 @@
                     "help_text": "",
                     "config": {},
                     "field_key": "s5_text"
-                  },
-                  {
-                    "key": "s5_emphasis_2",
-                    "label": "Emphasis (2)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s5_emphasis_2"
-                  },
-                  {
-                    "key": "s5_text_2",
-                    "label": "Text (2)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s5_text_2"
-                  },
-                  {
-                    "key": "s5_text_3",
-                    "label": "Text (3)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s5_text_3"
                   },
                   {
                     "key": "s5_emphasis_3",
@@ -771,7 +663,7 @@
                     "field_key": "s5_body_text_5"
                   }
                 ],
-                "description": "Community photographs come from Gallery photos (home-community)."
+                "description": "Community photographs come from Gallery photos (home-community). Regular service/office times come from Church Hours; weekly announcements come from Announcements."
               },
               {
                 "key": "bloom-home-s6",
@@ -1648,24 +1540,6 @@
                 "label": "Visit and contact information",
                 "fields": [
                   {
-                    "key": "s2_subheading",
-                    "label": "Subheading",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s2_subheading"
-                  },
-                  {
-                    "key": "s2_emphasis",
-                    "label": "Emphasis",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s2_emphasis"
-                  },
-                  {
                     "key": "s2_body_text",
                     "label": "Body text",
                     "type": "text",
@@ -1790,18 +1664,9 @@
                     "help_text": "",
                     "config": {},
                     "field_key": "s2_emphasis_4"
-                  },
-                  {
-                    "key": "s2_body_text_7",
-                    "label": "Body text (7)",
-                    "type": "text",
-                    "required": false,
-                    "help_text": "",
-                    "config": {},
-                    "field_key": "s2_body_text_7"
                   }
                 ],
-                "description": "Maps and forms remain in the existing website template."
+                "description": "Maps and forms remain in the existing website template. Regular service/office times come from Church Hours; weekly announcements come from Announcements."
               },
               {
                 "key": "bloom-connect-s3",
@@ -2028,7 +1893,7 @@
                     "label": "Introduction",
                     "type": "textarea",
                     "required": false,
-                    "help_text": "",
+                    "help_text": "The standard worship time phrase is resolved from Church Hours when published. For new schedule references use {{worship_time}} (time) and {{worship_days}} (weekday names).",
                     "config": {},
                     "field_key": "s1_body_text_2"
                   }
@@ -2783,7 +2648,7 @@
           "label": "Weekday abbreviation",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "For the existing Sunday Worship and Office Hours calendar cards, actual hours are generated from Church Hours; for other events enter the schedule here.",
           "order_index": 1,
           "config": {}
         },
@@ -2810,7 +2675,7 @@
           "label": "Timing label",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "For the existing Sunday Worship and Office Hours calendar cards, actual hours are generated from Church Hours; for other events enter the schedule here.",
           "order_index": 4,
           "config": {}
         },
@@ -2819,7 +2684,7 @@
           "label": "Time or recurrence",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "For the existing Sunday Worship and Office Hours calendar cards, actual hours are generated from Church Hours; for other events enter the schedule here.",
           "order_index": 5,
           "config": {}
         },
@@ -2857,7 +2722,7 @@
           "label": "Answer",
           "type": "textarea",
           "required": false,
-          "help_text": "",
+          "help_text": "Worship-time and office-hours FAQ answers are generated from Church Hours; other answers are editable here.",
           "order_index": 0,
           "config": {}
         },
@@ -3058,7 +2923,7 @@
           "label": "Header · Emphasis",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "Legacy display value; current public website gets this from Church Hours. Retained for rollback.",
           "order_index": 0,
           "config": {}
         },
@@ -3067,7 +2932,7 @@
           "label": "Header · Body text",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "Legacy display value; current public website gets this from Church Hours. Retained for rollback.",
           "order_index": 1,
           "config": {}
         },
@@ -3269,7 +3134,7 @@
           "label": "Footer · Emphasis",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "Legacy display value; current public website gets this from Church Hours. Retained for rollback.",
           "order_index": 23,
           "config": {}
         },
@@ -3278,7 +3143,7 @@
           "label": "Footer · Body text",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "Legacy display value; current public website gets this from Church Hours. Retained for rollback.",
           "order_index": 24,
           "config": {}
         },
@@ -3332,7 +3197,7 @@
           "label": "Footer · Body text",
           "type": "text",
           "required": false,
-          "help_text": "",
+          "help_text": "Legacy display value; current public website gets this from Church Hours. Retained for rollback.",
           "order_index": 30,
           "config": {}
         },
@@ -3544,6 +3409,126 @@
           "required": false,
           "help_text": "",
           "order_index": 12,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "slug": "announcements",
+      "type": "content",
+      "singular": "Announcement",
+      "plural": "Announcements",
+      "description": "Published items appear in This Week at Bloom on the home page. Draft/archive to hide; sort order controls placement.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "summary",
+          "label": "Announcement text",
+          "type": "textarea",
+          "required": true,
+          "help_text": "Keep this short. If worship schedule is enabled, this text follows the current worship location and start time.",
+          "order_index": 0,
+          "config": {}
+        },
+        {
+          "key": "include_worship_schedule",
+          "label": "Prepend worship location and start time",
+          "type": "boolean",
+          "required": false,
+          "help_text": "Only enable for the regular worship announcement. Use Church Hours to change times.",
+          "order_index": 1,
+          "config": {}
+        },
+        {
+          "key": "link_label",
+          "label": "Optional link label",
+          "type": "text",
+          "required": false,
+          "help_text": "Optional: e.g. Learn more.",
+          "order_index": 2,
+          "config": {}
+        },
+        {
+          "key": "link_url",
+          "label": "Optional link URL",
+          "type": "text",
+          "required": false,
+          "help_text": "HTTPS or a site-relative URL such as /calendar/.",
+          "order_index": 3,
+          "config": {}
+        },
+        {
+          "key": "sort_order",
+          "label": "Display order",
+          "type": "number",
+          "required": false,
+          "help_text": "Lowest first. Use 10, 20, 30, etc.",
+          "order_index": 4,
+          "config": {}
+        }
+      ]
+    },
+    {
+      "slug": "church-hours",
+      "type": "content",
+      "singular": "Church hours record",
+      "plural": "Church Hours",
+      "description": "Canonical worship and office hours. Keep the two existing entry slugs published. Other meetings and special gatherings belong in Events.",
+      "public_read_enabled": true,
+      "fields": [
+        {
+          "key": "days",
+          "label": "Days of the week",
+          "type": "multiselect",
+          "required": true,
+          "help_text": "Select all applicable days (Ctrl-click on Windows).",
+          "order_index": 0,
+          "config": {
+            "choices": [
+              "Sunday",
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "options": [
+              "Sunday",
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ]
+          }
+        },
+        {
+          "key": "start_time",
+          "label": "Start time (Pacific)",
+          "type": "time",
+          "required": true,
+          "help_text": "",
+          "order_index": 1,
+          "config": {}
+        },
+        {
+          "key": "end_time",
+          "label": "End time (Pacific)",
+          "type": "time",
+          "required": true,
+          "help_text": "",
+          "order_index": 2,
+          "config": {}
+        },
+        {
+          "key": "calendar_listing_time",
+          "label": "Optional earlier calendar listing time (worship only)",
+          "type": "time",
+          "required": false,
+          "help_text": "The old calendar listed 9:45 AM separately from 10:00 AM worship. Clear this field if the calendar should show only the worship start time.",
+          "order_index": 3,
           "config": {}
         }
       ]
@@ -5606,6 +5591,90 @@
         "answer": "Bloom’s office is located at 400 S. El Cielo Rd., Suite G, Palm Springs, California 92262.",
         "sort_order": 5
       }
+    },
+    {
+      "content_type_slug": "announcements",
+      "slug": "sunday-worship",
+      "title": "Sunday Worship",
+      "status": "published",
+      "data": {
+        "summary": "with hospitality following service.",
+        "include_worship_schedule": true,
+        "link_url": "",
+        "link_label": "",
+        "sort_order": 10
+      }
+    },
+    {
+      "content_type_slug": "announcements",
+      "slug": "community-connection",
+      "title": "Community Connection",
+      "status": "published",
+      "data": {
+        "summary": "Music, study, fellowship, and practical care that nurture faith in daily life.",
+        "include_worship_schedule": false,
+        "link_url": "",
+        "link_label": "",
+        "sort_order": 20
+      }
+    },
+    {
+      "content_type_slug": "announcements",
+      "slug": "faith-in-action",
+      "title": "Faith in Action",
+      "status": "published",
+      "data": {
+        "summary": "Support for food access, school benevolence, and social justice throughout the Coachella Valley.",
+        "include_worship_schedule": false,
+        "link_url": "",
+        "link_label": "",
+        "sort_order": 30
+      }
+    },
+    {
+      "content_type_slug": "church-hours",
+      "slug": "worship",
+      "title": "Worship hours",
+      "status": "published",
+      "data": {
+        "days": [
+          "Sunday"
+        ],
+        "start_time": {
+          "time": "10:00",
+          "tz": "America/Los_Angeles"
+        },
+        "end_time": {
+          "time": "11:00",
+          "tz": "America/Los_Angeles"
+        },
+        "calendar_listing_time": {
+          "time": "09:45",
+          "tz": "America/Los_Angeles"
+        }
+      }
+    },
+    {
+      "content_type_slug": "church-hours",
+      "slug": "office",
+      "title": "Office hours",
+      "status": "published",
+      "data": {
+        "days": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "start_time": {
+          "time": "12:00",
+          "tz": "America/Los_Angeles"
+        },
+        "end_time": {
+          "time": "17:00",
+          "tz": "America/Los_Angeles"
+        },
+        "calendar_listing_time": ""
+      }
     }
   ],
   "entry_views": [
@@ -5661,6 +5730,175 @@
           ]
         }
       ]
+    },
+    {
+      "content_type_slug": "announcements",
+      "slug": "bloom-announcements-editor",
+      "label": "Announcements editor",
+      "roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "default_roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "core": {
+        "layout": "toggle",
+        "preview": "toggle",
+        "hideSlug": false,
+        "hideTitle": false,
+        "show_slug": true,
+        "slugLabel": "Slug",
+        "titleMode": "manual",
+        "hideStatus": false,
+        "show_title": true,
+        "titleLabel": "Title",
+        "hidePreview": false,
+        "show_status": true,
+        "statusLabel": "Status",
+        "richTextLarge": false,
+        "titleTemplate": "",
+        "autoSlugFromTitleIfEmpty": true
+      },
+      "sections": [
+        {
+          "id": "announcement",
+          "title": "Homepage announcement",
+          "layout": "one-column",
+          "fields": [
+            "summary",
+            "include_worship_schedule",
+            "link_label",
+            "link_url",
+            "sort_order"
+          ]
+        }
+      ]
+    },
+    {
+      "content_type_slug": "church-hours",
+      "slug": "bloom-church-hours-editor",
+      "label": "Church Hours editor",
+      "roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "default_roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "core": {
+        "layout": "toggle",
+        "preview": "toggle",
+        "hideSlug": false,
+        "hideTitle": false,
+        "show_slug": true,
+        "slugLabel": "Slug",
+        "titleMode": "manual",
+        "hideStatus": false,
+        "show_title": true,
+        "titleLabel": "Title",
+        "hidePreview": false,
+        "show_status": true,
+        "statusLabel": "Status",
+        "richTextLarge": false,
+        "titleTemplate": "",
+        "autoSlugFromTitleIfEmpty": true
+      },
+      "sections": [
+        {
+          "id": "schedule",
+          "title": "Standard Pacific-time schedule",
+          "layout": "one-column",
+          "fields": [
+            "days",
+            "start_time",
+            "end_time",
+            "calendar_listing_time"
+          ]
+        }
+      ]
+    },
+    {
+      "content_type_slug": "site-information",
+      "slug": "bloom-site-information-editor",
+      "label": "Site Information editor",
+      "roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "default_roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "core": {
+        "layout": "toggle",
+        "preview": "toggle",
+        "hideSlug": false,
+        "hideTitle": false,
+        "show_slug": true,
+        "slugLabel": "Slug",
+        "titleMode": "manual",
+        "hideStatus": false,
+        "show_title": true,
+        "titleLabel": "Title",
+        "hidePreview": false,
+        "show_status": true,
+        "statusLabel": "Status",
+        "richTextLarge": false,
+        "titleTemplate": "",
+        "autoSlugFromTitleIfEmpty": true
+      },
+      "sections": [
+        {
+          "id": "header",
+          "title": "Header",
+          "layout": "one-column",
+          "fields": [
+            "header_link_url_760_327_3802",
+            "header_link_label",
+            "header_link_url_info_bloominthedesert_org",
+            "header_link_label_2",
+            "header_link_url_bloom_in_the_desert_united_c",
+            "header_image",
+            "header_emphasis_2",
+            "header_small_text",
+            "header_button_label",
+            "header_link_url_watch_online",
+            "header_link_label_3",
+            "header_link_url_plan_a_visit",
+            "header_link_label_4",
+            "header_text",
+            "header_link_url_join_worship_online",
+            "header_link_label_5",
+            "header_link_url_get_in_touch",
+            "header_link_label_6"
+          ]
+        },
+        {
+          "id": "footer",
+          "title": "Footer",
+          "layout": "one-column",
+          "fields": [
+            "footer_body_text",
+            "footer_heading",
+            "footer_body_text_3",
+            "footer_body_text_4",
+            "footer_heading_2",
+            "footer_body_text_5",
+            "footer_body_text_6",
+            "footer_heading_3",
+            "footer_body_text_8"
+          ]
+        }
+      ]
     }
   ],
   "list_views": [
@@ -5695,6 +5933,80 @@
           {
             "key": "updated_at",
             "label": "Updated"
+          }
+        ]
+      }
+    },
+    {
+      "content_type_slug": "announcements",
+      "slug": "bloom-announcements-list",
+      "label": "Announcements",
+      "roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "default_roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "config": {
+        "columns": [
+          {
+            "key": "title",
+            "label": "Title"
+          },
+          {
+            "key": "status",
+            "label": "Status"
+          },
+          {
+            "key": "sort_order",
+            "label": "Order"
+          },
+          {
+            "key": "updated_at",
+            "label": "Updated"
+          }
+        ]
+      }
+    },
+    {
+      "content_type_slug": "church-hours",
+      "slug": "bloom-church-hours-list",
+      "label": "Church Hours",
+      "roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "default_roles": [
+        "ADMIN",
+        "EDITOR",
+        "VIEWER"
+      ],
+      "config": {
+        "columns": [
+          {
+            "key": "title",
+            "label": "Schedule"
+          },
+          {
+            "key": "status",
+            "label": "Status"
+          },
+          {
+            "key": "days",
+            "label": "Days"
+          },
+          {
+            "key": "start_time",
+            "label": "Start"
+          },
+          {
+            "key": "end_time",
+            "label": "End"
           }
         ]
       }

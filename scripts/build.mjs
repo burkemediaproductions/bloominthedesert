@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {churchSchedule} from './church-hours.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=async p=>JSON.parse(await fs.readFile(path.join(ROOT,p),'utf8'));
 const seed=await read('content/tenant-import.json'), bindings=await read('content/bindings.json'), routes=await read('content/routes.json');
@@ -77,7 +78,7 @@ function rich(v){
   return out;
 }
 const published=e=>String(e.status).toLowerCase()==='published';
-const optionalTypes=new Set(['gallery-images','ministries','staff','faqs','events','resources','worship-videos','bulletins']);
+const optionalTypes=new Set(['gallery-images','ministries','staff','faqs','events','resources','worship-videos','bulletins','announcements']);
 const groups=new Map(),menuMap=new Map();
 async function get(endpoint,optional=false){
   let response;
@@ -101,6 +102,7 @@ for(const menu of seed.menus){
 }
 const rows=t=>groups.get(t)||[];
 const record=(t,s)=>rows(t).find(e=>e.slug===s);
+const schedule=churchSchedule(record,record('site-information','bloom')?.data||{});
 // Fixed ServiceUp Panels preserve the approved HTML section structure. Fail
 // closed when a required page is unpublished or its template has been changed.
 const panelConfig=seed.content_types.find(t=>t.slug==='page').fields.find(f=>f.key==='panels').config;
@@ -144,14 +146,24 @@ function renderMenu(name,route){
 }
 function block(name,route){
   if(menuMap.has(name))return renderMenu(name,route);
+  if(name==='home-announcements'){
+    const announcements=sorted('announcements').map(e=>{
+      const d=e.data,summary=asText(d.summary).trim();
+      const linked=d.link_url&&d.link_label?'<br>'+link(d.link_url,d.link_label,'announcement-link',' style="text-decoration:underline;color:inherit"'):'';
+      const text=(d.include_worship_schedule===true?schedule.announcementPrefix+(summary?' ':''):'')+summary;
+      return '<li><strong>'+esc(d.include_worship_schedule===true&&e.slug==='sunday-worship'&&e.title==='Sunday Worship'?schedule.worshipLabel:e.title)+'</strong><span>'+esc(text)+'</span>'+linked+'</li>';
+    });
+    if(!announcements.length)return '';
+    return '      <aside class="hero-card reveal" aria-label="Quick information">\n        <h2>This Week at Bloom</h2>\n        <ul>\n          '+announcements.join('\n          ')+'\n        </ul>\n      </aside>';
+  }
   if(name==='home-hero')return galleries(name).map((x,i)=>'<div class="hero-slide'+(!i?' active':'')+'">'+img(x.data.image,!i?' fetchpriority="high"':' loading="lazy" decoding="async"')+'</div>').join('');
   if(name==='home-community')return galleries(name).map((x,i)=>'<div class="inline-slide'+(!i?' active':'')+'">'+img(x.data.image,' loading="'+(!i?'eager':'lazy')+'" decoding="async"')+'</div>').join('');
   if(name==='community-dots')return galleries('home-community').map((_,i)=>'<button'+(!i?' class="active"':'')+' type="button" aria-label="Go to slide '+(i+1)+'"></button>').join('');
   if(name==='ministries'||name==='home-ministries'){const home=name==='home-ministries';return sorted('ministries',e=>!home||e.data.show_on_home===true,home?'home_order':'sort_order').map(e=>'<article class="card reveal">'+(home?'<span class="icon-pill">'+esc(e.data.icon)+'</span>':'')+'<h3>'+esc(e.title)+'</h3><p>'+esc(home?e.data.summary:e.data.body)+'</p></article>').join('')||empty('Contact Bloom to learn more about ministry opportunities.');}
   if(name==='staff')return sorted('staff').map(e=>'<div class="container two-col" style="margin-top:4rem;"><div class="reveal" style="margin:auto;border-radous:8px;overflow:hidden;max-width:400px;">'+(media(e.data.image,true)?img(e.data.image):'')+'</div><div class="section-heading reveal"><h2>'+esc(e.title)+'</h2>'+rich(e.data.body)+'</div></div>').join('');
-  if(name==='faqs')return sorted('faqs').map(e=>'<article class="faq-item reveal"><h3>'+esc(e.title)+'</h3><p>'+esc(e.data.answer)+'</p></article>').join('')||empty('Contact Bloom with any questions.');
+  if(name==='faqs')return sorted('faqs').map(e=>'<article class="faq-item reveal"><h3>'+esc(e.title)+'</h3><p>'+esc(schedule.faqAnswer(e))+'</p></article>').join('')||empty('Contact Bloom with any questions.');
   if(name.startsWith('events-')){
-    const group=name.slice(7);return sorted('events',e=>e.data.group===group).map(e=>{
+    const group=name.slice(7);return sorted('events',e=>e.data.group===group).map(schedule.event).map(e=>{
       const d=e.data,time=d.time?'<p><strong>'+esc(d.time_label||'Time:')+'</strong> '+esc(d.time)+'</p>':'';
       let copy='<h4>'+esc(e.title)+'</h4>'+time+paragraphs(d.summary);
       if(group==='weekly')return '<div class="calendar-event-card"><div class="calendar-event-day">'+esc(d.weekday)+'</div><div class="calendar-event-body">'+copy+'</div></div>';
@@ -180,6 +192,7 @@ const routeFor=page=>page==='home'?'/':page==='404'?'/404.html':'/'+page+'/';
 function renderSlots(template,route){
   return template.replace(/BLOOM_SLOT_\d+_END/g,id=>{
     const b=bindings[id];if(!b)throw Error('Unknown binding');
+    if(b.mode==='schedule')return esc(schedule.value(b.key));
     const r=record(b.type,b.slug);
     if(!r)throw Error('Missing published required entry '+b.type+'/'+b.slug);
     if(b.mode==='native-title')return esc(r.title);
@@ -190,7 +203,7 @@ function renderSlots(template,route){
     if(b.mode==='absolute-media')return esc(new URL(media(v),site).href);
     if(b.mode==='alt')return esc(alt(v));
     if(b.mode==='url')return esc(url(v));
-    return esc(v);
+    return esc(b.schedule_prose?schedule.text(v,b.schedule_prose):v);
   }).replace(/<!--BLOOM:([\w-]+)-->/g,(_,name)=>block(name,route));
 }
 const out=path.resolve(ROOT,process.env.BLOOM_OUTPUT||'dist');
@@ -215,6 +228,7 @@ for(const [page,rel] of Object.entries(routes)){
         node.telephone=shared.header_link_url_760_327_3802.replace(/^tel:/,'');
       }
     }
+    if(page==='faq')sc.mainEntity=sorted('faqs').map(e=>({'@type':'Question',name:e.title,acceptedAnswer:{'@type':'Answer',text:schedule.faqAnswer(e)}}));
     html=html.replace('BLOOM_SCHEMA',()=>schemaJson(sc));
     sitePaths.push(route);
   }

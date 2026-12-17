@@ -51,6 +51,14 @@
     {
       "slug": "worship-videos",
       "label": "Worship videos"
+    },
+    {
+      "slug": "announcements",
+      "label": "Announcements"
+    },
+    {
+      "slug": "church-hours",
+      "label": "Church Hours"
     }
   ],
   "panel_templates": [
