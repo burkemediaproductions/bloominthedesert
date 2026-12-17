@@ -1,88 +1,246 @@
 {
-  "notes": "Suggested Supabase-ready content structure so sections, text, images, and video can become editable later.",
-  "tables": [
+  "notes": "Canonical editor model is in content/tenant-import.json (local snapshot); do not import that full snapshot over the live tenant. Layout is code-owned; ordinary pages are Page records with fixed Panels.",
+  "page_type": "page",
+  "page_template_keys": [
+    "home",
+    "about",
+    "ministries",
+    "calendar",
+    "connect",
+    "donate",
+    "livestreams",
+    "resources",
+    "faq",
+    "privacy-policy",
+    "terms",
+    "bulletins"
+  ],
+  "collections": [
     {
-      "name": "pages",
-      "fields": {
-        "slug": "text unique",
-        "title": "text",
-        "meta_description": "text",
-        "hero_title": "text",
-        "hero_intro": "text",
-        "hero_media_type": "text",
-        "hero_media_path": "text",
-        "updated_at": "timestamp"
-      }
+      "slug": "bulletins",
+      "label": "Sunday bulletins"
     },
     {
-      "name": "sections",
-      "fields": {
-        "page_slug": "text",
-        "section_key": "text",
-        "eyebrow": "text",
-        "heading": "text",
-        "body": "richtext",
-        "theme": "text",
-        "sort_order": "int",
-        "is_published": "boolean"
-      }
+      "slug": "events",
+      "label": "Events"
     },
     {
-      "name": "cards",
-      "fields": {
-        "section_key": "text",
-        "title": "text",
-        "body": "richtext",
-        "icon": "text",
-        "image_path": "text",
-        "link_url": "text",
-        "sort_order": "int"
-      }
+      "slug": "faqs",
+      "label": "FAQs"
     },
     {
-      "name": "faqs",
-      "fields": {
-        "question": "text",
-        "answer": "richtext",
-        "sort_order": "int",
-        "is_visible": "boolean"
-      }
+      "slug": "gallery-images",
+      "label": "Gallery photos"
     },
     {
-      "name": "resources",
-      "fields": {
-        "title": "text",
-        "summary": "text",
-        "category": "text",
-        "url": "text",
-        "image_path": "text",
-        "sort_order": "int"
-      }
+      "slug": "ministries",
+      "label": "Ministries"
     },
     {
-      "name": "services_archive",
-      "fields": {
-        "title": "text",
-        "service_date": "date",
-        "video_url": "text",
-        "bulletin_url": "text",
-        "thumbnail_path": "text",
-        "summary": "text",
-        "is_featured": "boolean"
-      }
+      "slug": "resources",
+      "label": "Resources"
     },
     {
-      "name": "site_settings",
-      "fields": {
-        "phone": "text",
-        "email": "text",
-        "address": "text",
-        "office_hours": "text",
-        "facebook_url": "text",
-        "youtube_url": "text",
-        "logo_path": "text",
-        "og_default": "text"
-      }
+      "slug": "site-information",
+      "label": "Site information"
+    },
+    {
+      "slug": "staff",
+      "label": "Staff"
+    },
+    {
+      "slug": "worship-videos",
+      "label": "Worship videos"
+    }
+  ],
+  "panel_templates": [
+    {
+      "key": "home",
+      "label": "Homepage",
+      "fixed": true,
+      "slots": [
+        "bloom-home-s1",
+        "bloom-home-s2",
+        "bloom-home-s3",
+        "bloom-home-s4",
+        "bloom-home-s5",
+        "bloom-home-s6"
+      ],
+      "allowed": [
+        "bloom-home-s1",
+        "bloom-home-s2",
+        "bloom-home-s3",
+        "bloom-home-s4",
+        "bloom-home-s5",
+        "bloom-home-s6"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "fixed": true,
+      "slots": [
+        "bloom-about-s1",
+        "bloom-about-s2",
+        "bloom-about-s3",
+        "bloom-about-s4",
+        "bloom-about-s5"
+      ],
+      "allowed": [
+        "bloom-about-s1",
+        "bloom-about-s2",
+        "bloom-about-s3",
+        "bloom-about-s4",
+        "bloom-about-s5"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "ministries",
+      "label": "Ministries",
+      "fixed": true,
+      "slots": [
+        "bloom-ministries-s1",
+        "bloom-ministries-s2",
+        "bloom-ministries-s3",
+        "bloom-ministries-s4"
+      ],
+      "allowed": [
+        "bloom-ministries-s1",
+        "bloom-ministries-s2",
+        "bloom-ministries-s3",
+        "bloom-ministries-s4"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "calendar",
+      "label": "Calendar",
+      "fixed": true,
+      "slots": [
+        "bloom-calendar-s1",
+        "bloom-calendar-s2"
+      ],
+      "allowed": [
+        "bloom-calendar-s1",
+        "bloom-calendar-s2"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "connect",
+      "label": "Connect",
+      "fixed": true,
+      "slots": [
+        "bloom-connect-s1",
+        "bloom-connect-s2",
+        "bloom-connect-s3"
+      ],
+      "allowed": [
+        "bloom-connect-s1",
+        "bloom-connect-s2",
+        "bloom-connect-s3"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "donate",
+      "label": "Donate",
+      "fixed": true,
+      "slots": [
+        "bloom-donate-s1",
+        "bloom-donate-s2"
+      ],
+      "allowed": [
+        "bloom-donate-s1",
+        "bloom-donate-s2"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "livestreams",
+      "label": "Livestream & Archive",
+      "fixed": true,
+      "slots": [
+        "bloom-livestreams-s1",
+        "bloom-livestreams-s2",
+        "bloom-livestreams-s3"
+      ],
+      "allowed": [
+        "bloom-livestreams-s1",
+        "bloom-livestreams-s2",
+        "bloom-livestreams-s3"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "resources",
+      "label": "Resources",
+      "fixed": true,
+      "slots": [
+        "bloom-resources-s1",
+        "bloom-resources-s2",
+        "bloom-resources-s3"
+      ],
+      "allowed": [
+        "bloom-resources-s1",
+        "bloom-resources-s2",
+        "bloom-resources-s3"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "faq",
+      "label": "FAQs",
+      "fixed": true,
+      "slots": [
+        "bloom-faq-s1"
+      ],
+      "allowed": [
+        "bloom-faq-s1"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "privacy-policy",
+      "label": "Privacy Policy",
+      "fixed": true,
+      "slots": [
+        "bloom-privacy-policy-s1",
+        "bloom-privacy-policy-s2"
+      ],
+      "allowed": [
+        "bloom-privacy-policy-s1",
+        "bloom-privacy-policy-s2"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "terms",
+      "label": "Terms & Conditions",
+      "fixed": true,
+      "slots": [
+        "bloom-terms-s1",
+        "bloom-terms-s2"
+      ],
+      "allowed": [
+        "bloom-terms-s1",
+        "bloom-terms-s2"
+      ],
+      "description": "Existing Bloom website layout. Edit the content without changing the panel structure or page slug."
+    },
+    {
+      "key": "bulletins",
+      "label": "Sunday Bulletins",
+      "fixed": true,
+      "slots": [
+        "bloom-bulletins-s1"
+      ],
+      "allowed": [
+        "bloom-bulletins-s1"
+      ],
+      "description": "The published bulletin collection supplies the cards and downloads."
     }
   ]
 }

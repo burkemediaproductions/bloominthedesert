@@ -28,8 +28,39 @@ const alt=v=>asText(v?.alt);
 const paragraphs=s=>asText(s).split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('');
 // Rich text allowlist: no arbitrary attributes, events, scripts, styles, SVG, or embeds.
 // All text/entity content is escaped; supported tags are emitted only from known literals.
+function richDocument(v){
+  if(!v||v.type!=='doc'||!Array.isArray(v.content))return '';
+  const marks={bold:'strong',italic:'em',underline:'u',strike:'s',code:'code',subscript:'sub',superscript:'sup'};
+  const tags={paragraph:'p',bulletList:'ul',orderedList:'ol',listItem:'li',blockquote:'blockquote',codeBlock:'pre'};
+  function render(node,depth=0){
+    if(!node||typeof node!=='object'||depth>80)return '';
+    if(node.type==='text'){
+      let result=esc(node.text);
+      for(const mark of Array.isArray(node.marks)?node.marks:[]){
+        if(mark?.type==='link'){
+          try{result='<a href="'+esc(url(mark.attrs?.href))+'">'+result+'</a>';}catch{}
+        }else if(Object.hasOwn(marks,mark?.type)){
+          const tag=marks[mark.type];result='<'+tag+'>'+result+'</'+tag+'>';
+        }
+      }
+      return result;
+    }
+    if(node.type==='hardBreak')return '<br>';
+    if(node.type==='horizontalRule')return '<hr>';
+    const children=Array.isArray(node.content)?node.content.map(n=>render(n,depth+1)).join(''):'';
+    if(node.type==='heading'){
+      const level=Math.min(6,Math.max(2,Number.isInteger(node.attrs?.level)?node.attrs.level:2));
+      return '<h'+level+'>'+children+'</h'+level+'>';
+    }
+    if(Object.hasOwn(tags,node.type)){
+      const tag=tags[node.type];return '<'+tag+'>'+children+'</'+tag+'>';
+    }
+    return children;
+  }
+  return render(v);
+}
 function rich(v){
-  if(typeof v!=='string')return '';
+  if(typeof v!=='string')return richDocument(v);
   const clean=v.replace(/<(script|style|iframe|object|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
   const tags=new Set(['p','br','strong','b','em','i','ul','ol','li','blockquote','h2','h3','h4','u','s','sup','sub']);
   const stack=[];let out='';
@@ -70,6 +101,22 @@ for(const menu of seed.menus){
 }
 const rows=t=>groups.get(t)||[];
 const record=(t,s)=>rows(t).find(e=>e.slug===s);
+// Fixed ServiceUp Panels preserve the approved HTML section structure. Fail
+// closed when a required page is unpublished or its template has been changed.
+const panelConfig=seed.content_types.find(t=>t.slug==='page').fields.find(f=>f.key==='panels').config;
+const pageTemplates=new Map(panelConfig.templates.map(t=>[t.key,t]));
+const pagePanels=new Map();
+for(const [slug,template] of pageTemplates){
+  const page=record('page',slug);
+  if(!page)throw Error('Missing published required entry page/'+slug);
+  const value=page.data.panels, panels=value?.panels;
+  if(value?.template!==slug||!Array.isArray(panels)||panels.length!==template.slots.length||
+     panels.some((p,i)=>p?.type!==template.slots[i]||!p.data||typeof p.data!=='object'||Array.isArray(p.data)))
+    throw Error('Invalid fixed Panel template for page/'+slug+'; retain the original template and slots');
+  pagePanels.set(slug,new Map(panels.map(p=>[p.type,p.data])));
+}
+const panel=(slug,type)=>pagePanels.get(slug)?.get(type);
+
 const sorted=(t,p=()=>true,key='sort_order')=>rows(t).filter(p).sort((a,b)=>(Number(a.data[key])||0)-(Number(b.data[key])||0)||a.slug.localeCompare(b.slug));
 const link=(u,label,classes='',more='')=>'<a'+(classes?' class="'+esc(classes)+'"':'')+' href="'+esc(url(u))+'"'+more+'>'+esc(label)+'</a>';
 const img=(v,attrs='')=>'<img src="'+esc(media(v))+'" alt="'+esc(alt(v))+'"'+attrs+'>';
@@ -84,7 +131,7 @@ const bullet=e=>bulletins.find(b=>b.slug===e.data.bulletin_slug);
 const galleries=gal=>sorted('gallery-images',e=>e.data.gallery===gal&&!!media(e.data.image,true));
 const detailRoutes=[];
 const detailSlug=e=>{if(!/^[a-zA-Z0-9_-]+$/.test(e.slug))throw Error('Invalid public entry slug');return e.slug.toLowerCase();};
-const hasBody=e=>typeof e.data.body==='string'&&e.data.body.replace(/<[^>]*>/g,'').trim().length>0;
+const hasBody=e=>unescape(rich(e.data.body).replace(/<[^>]*>/g,'')).trim().length>0;
 function detailLink(e,collection){if(!hasBody(e))return '';return link('/'+collection+'/'+detailSlug(e)+'/','Read more','button button-outline');}
 function renderMenu(name,route){
   const list=['desktop-home','desktop-links','mobile-navigation','footer-navigation'].includes(name);
@@ -136,8 +183,9 @@ function renderSlots(template,route){
     const r=record(b.type,b.slug);
     if(!r)throw Error('Missing published required entry '+b.type+'/'+b.slug);
     if(b.mode==='native-title')return esc(r.title);
-    if(!(b.key in r.data))throw Error('Missing field '+b.type+'.'+b.key);
-    const v=r.data[b.key];
+    const data=b.panel?panel(b.slug,b.panel):r.data;
+    if(!data||!(b.key in data))throw Error('Missing field '+b.type+'/'+b.slug+'.'+(b.panel?b.panel+'.':'')+b.key);
+    const v=data[b.key];
     if(b.mode==='media')return esc(media(v));
     if(b.mode==='absolute-media')return esc(new URL(media(v),site).href);
     if(b.mode==='alt')return esc(alt(v));
@@ -157,7 +205,7 @@ for(const [page,rel] of Object.entries(routes)){
   const route=routeFor(page); let html=await fs.readFile(path.join(ROOT,'templates',page+'.html'),'utf8');
   html=renderSlots(html,route);
   if(page!=='404'){
-    const p=record(page+'-page',page).data;const sc=await read('templates/'+page+'.schema.json');
+    const p=record('page',page).data;const sc=await read('templates/'+page+'.schema.json');
     const shared=record('site-information','bloom').data;
     for(const node of sc['@graph']||[]){
       if(node['@type']==='WebPage'){node.name=p.seo_title;node.description=p.meta_description;}
@@ -178,18 +226,30 @@ for(const [page,rel] of Object.entries(routes)){
   if(page==='livestreams')frame=html;
   await write(rel,html);
 }
-function newPage(title,description,route,body){
-  let shell=frame.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+' | Bloom in the Desert Ministries</title>')
+function newPage(title,description,route,body,options={}){
+  let shell=frame.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(options.seoTitle||title+' | Bloom in the Desert Ministries')+'</title>')
     .replace(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,()=> 'content="'+esc(description)+'"'))
     .replace(/<meta (?:name|property)="(?:og:title|twitter:title)" content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,()=> 'content="'+esc(title)+'"'))
     .replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+site+route+'">')
     .replace(/<meta property="og:url" content="[^"]*">/,'<meta property="og:url" content="'+site+route+'">')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>'<script type="application/ld+json">'+schemaJson({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:site+route})+'</script>')
-    .replace(/<main id="main-content">[\s\S]*?<\/main>/,()=>'<main id="main-content"><div class="breadcrumbs container"><a href="/">Home</a> / <a href="/livestreams/">Livestreams</a> / <span>'+esc(title)+'</span></div><section class="page-hero small-hero"><div class="hero-media"><img src="/assets/img/placeholders/page-livestream.jpg" alt="" aria-hidden="true"></div><div class="hero-overlay"></div><div class="container hero-content reveal"><h1>'+esc(title)+'</h1><p class="lead">'+esc(description)+'</p></div></section><section class="section section-sky"><div class="container">'+body+'</div></section></main>');
+    .replace(/<main id="main-content">[\s\S]*?<\/main>/,()=>'<main id="main-content"><div class="breadcrumbs container"><a href="/">Home</a> / <a href="/livestreams/">Livestreams</a> / <span>'+esc(title)+'</span></div><section class="page-hero small-hero"><div class="hero-media"><img src="'+esc(options.heroImage?media(options.heroImage):'/assets/img/placeholders/page-livestream.jpg')+'" alt="'+esc(alt(options.heroImage))+'" aria-hidden="true"></div><div class="hero-overlay"></div><div class="container hero-content reveal"><h1>'+esc(title)+'</h1><p class="lead">'+esc(options.intro??description)+'</p></div></section><section class="section section-sky"><div class="container">'+body+'</div></section></main>');
+  if(options.socialImage){
+    const socialUrl=esc(new URL(media(options.socialImage),site).href);
+    const socialAlt=esc(alt(options.socialImage));
+    shell=shell.replace(/<meta (?:property|name)="(?:og|twitter):image" content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,()=> 'content="'+socialUrl+'"'));
+    shell=shell.replace(/<meta (?:property|name)="(?:og|twitter):image:alt" content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,()=> 'content="'+socialAlt+'"'));
+  }
   return shell;
 }
 const bulletinBody=bulletins.map(b=>'<article class="card reveal"><h2>'+esc(b.title)+'</h2><p>'+esc(b.data.service_date)+'</p>'+(b.data.summary?'<p>'+esc(b.data.summary)+'</p>':'')+link(media(b.data.pdf),'Download Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"')+detailLink(b,'bulletins')+'</article>').join('')||'<div class="card"><h2>Sunday bulletins</h2><p>For a copy of a Sunday bulletin, please contact the church office.</p>'+link('/connect/','Contact Bloom','button button-primary')+'</div>';
-await write('bulletins/index.html',newPage('Sunday Bulletins','Worship bulletins and service resources from Bloom in the Desert Ministries.','/bulletins/',bulletinBody));sitePaths.push('/bulletins/');
+const bulletinPage=record('page','bulletins'), bulletinHero=panel('bulletins','bloom-bulletins-s1');
+for(const key of ['seo_title','meta_description','social_image'])if(!(key in bulletinPage.data))throw Error('Missing bulletin page field '+key);
+for(const key of ['s1_body_text','s1_image'])if(!(key in bulletinHero))throw Error('Missing bulletin hero field '+key);
+await write('bulletins/index.html',newPage(bulletinPage.title,bulletinPage.data.meta_description,'/bulletins/',bulletinBody,{
+  seoTitle:bulletinPage.data.seo_title, socialImage:bulletinPage.data.social_image,
+  heroImage:bulletinHero.s1_image,intro:bulletinHero.s1_body_text
+}));sitePaths.push('/bulletins/');
 for(const [collection,list] of [['resources',rows('resources')],['livestreams',videos],['bulletins',bulletins]]){
   for(const e of list.filter(hasBody)){
     const route='/'+collection+'/'+detailSlug(e)+'/';if(sitePaths.includes(route))throw Error('Duplicate detail route '+route);

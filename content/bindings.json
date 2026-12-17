@@ -234,2163 +234,2402 @@
     "mode": "text"
   },
   "BLOOM_SLOT_00039_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00040_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00041_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00042_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00043_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00044_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00045_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00046_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00047_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00048_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00049_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00050_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00051_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00052_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_link_url_plan_your_visit",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00053_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00054_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_link_url_watch_sunday_worship",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00055_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00056_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00057_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00058_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00059_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00060_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00061_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00062_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_emphasis_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00063_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00064_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_emphasis_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00065_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s1_text_6",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s1"
   },
   "BLOOM_SLOT_00066_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00067_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00068_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00069_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00070_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00071_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_link_url_explore_our_story",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00072_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00073_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_link_url_read_faqs",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00074_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00075_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00076_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s2"
   },
   "BLOOM_SLOT_00077_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00078_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00079_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00080_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00081_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00082_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00083_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00084_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00085_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00086_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s3_emphasis_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s3"
   },
   "BLOOM_SLOT_00087_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s4_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s4"
   },
   "BLOOM_SLOT_00088_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s4_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s4"
   },
   "BLOOM_SLOT_00089_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s4_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s4"
   },
   "BLOOM_SLOT_00090_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s4_link_url_see_all_ministry_areas",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s4"
   },
   "BLOOM_SLOT_00091_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s4_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s4"
   },
   "BLOOM_SLOT_00092_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00093_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00094_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00095_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00096_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00097_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_emphasis_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00098_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00099_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00100_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_emphasis_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00101_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00102_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00103_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00104_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00105_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00106_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00107_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s5_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s5"
   },
   "BLOOM_SLOT_00108_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00109_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00110_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_link_url_get_directions_contact_info",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00111_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00112_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_link_url_support_the_mission",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00113_END": {
-    "type": "home-page",
+    "type": "page",
     "slug": "home",
     "key": "s6_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-home-s6"
   },
   "BLOOM_SLOT_00114_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00115_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00116_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00117_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00118_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00119_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00120_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00121_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00122_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00123_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00124_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-livestreams-s1"
   },
   "BLOOM_SLOT_00125_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-livestreams-s1"
   },
   "BLOOM_SLOT_00126_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s1"
   },
   "BLOOM_SLOT_00127_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00128_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s1"
   },
   "BLOOM_SLOT_00129_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s2"
   },
   "BLOOM_SLOT_00130_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s2"
   },
   "BLOOM_SLOT_00131_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s2"
   },
   "BLOOM_SLOT_00132_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00133_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00134_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00135_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_link_url_see_full_youtube_archive",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00136_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00137_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_link_url_browse_all_bulletins",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00138_END": {
-    "type": "livestreams-page",
+    "type": "page",
     "slug": "livestreams",
     "key": "s3_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-livestreams-s3"
   },
   "BLOOM_SLOT_00139_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00140_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00141_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00142_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00143_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00144_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00145_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00146_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00147_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00148_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00149_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-terms-s1"
   },
   "BLOOM_SLOT_00150_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-terms-s1"
   },
   "BLOOM_SLOT_00151_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s1"
   },
   "BLOOM_SLOT_00152_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00153_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s1"
   },
   "BLOOM_SLOT_00154_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00155_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00156_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00157_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00158_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00159_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00160_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_subheading_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00161_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00162_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_link_url_info_bloominthedesert_org",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00163_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00164_END": {
-    "type": "terms-page",
+    "type": "page",
     "slug": "terms",
     "key": "s2_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-terms-s2"
   },
   "BLOOM_SLOT_00165_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00166_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00167_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00168_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00169_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00170_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00171_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00172_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00173_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00174_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00175_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-resources-s1"
   },
   "BLOOM_SLOT_00176_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-resources-s1"
   },
   "BLOOM_SLOT_00177_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s1"
   },
   "BLOOM_SLOT_00178_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00179_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s1"
   },
   "BLOOM_SLOT_00180_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s2"
   },
   "BLOOM_SLOT_00181_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s2"
   },
   "BLOOM_SLOT_00182_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00183_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00184_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00185_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00186_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00187_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_subheading_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00188_END": {
-    "type": "resources-page",
+    "type": "page",
     "slug": "resources",
     "key": "s3_subheading_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-resources-s3"
   },
   "BLOOM_SLOT_00189_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00190_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00191_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00192_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00193_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00194_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00195_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00196_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00197_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00198_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00199_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-about-s1"
   },
   "BLOOM_SLOT_00200_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-about-s1"
   },
   "BLOOM_SLOT_00201_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s1"
   },
   "BLOOM_SLOT_00202_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00203_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s1"
   },
   "BLOOM_SLOT_00204_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00205_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00206_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00207_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00208_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00209_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00210_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00211_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00212_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s2_list_item_6",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s2"
   },
   "BLOOM_SLOT_00213_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00214_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00215_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00216_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00217_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_link_url_explore_ministries",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00218_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00219_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_link_url_helpful_resources",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00220_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s3_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s3"
   },
   "BLOOM_SLOT_00221_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00222_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00223_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00224_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00225_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00226_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00227_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00228_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s4_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s4"
   },
   "BLOOM_SLOT_00229_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00230_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00231_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_link_url_plan_a_visit",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00232_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00233_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_link_url_watch_online",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00234_END": {
-    "type": "about-page",
+    "type": "page",
     "slug": "about",
     "key": "s5_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-about-s5"
   },
   "BLOOM_SLOT_00235_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00236_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00237_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00238_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00239_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00240_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00241_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00242_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00243_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00244_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00245_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-connect-s1"
   },
   "BLOOM_SLOT_00246_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-connect-s1"
   },
   "BLOOM_SLOT_00247_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s1"
   },
   "BLOOM_SLOT_00248_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00249_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s1"
   },
   "BLOOM_SLOT_00250_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00251_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00252_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00253_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00254_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00255_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00256_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00257_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00258_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_6",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00259_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_emphasis_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00260_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_link_url_760_327_3802",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00261_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00262_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_emphasis_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00263_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_link_url_info_bloominthedesert_org",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00264_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00265_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_emphasis_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00266_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s2_body_text_7",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s2"
   },
   "BLOOM_SLOT_00267_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00268_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00269_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_form_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00270_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_form_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00271_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_form_label_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00272_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_form_label_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00273_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_form_label_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00274_END": {
-    "type": "connect-page",
+    "type": "page",
     "slug": "connect",
     "key": "s3_button_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-connect-s3"
   },
   "BLOOM_SLOT_00275_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00276_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00277_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00278_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00279_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00280_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00281_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00282_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00283_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00284_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00285_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-ministries-s1"
   },
   "BLOOM_SLOT_00286_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-ministries-s1"
   },
   "BLOOM_SLOT_00287_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s1"
   },
   "BLOOM_SLOT_00288_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00289_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s1"
   },
   "BLOOM_SLOT_00290_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s2"
   },
   "BLOOM_SLOT_00291_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s2"
   },
   "BLOOM_SLOT_00292_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00293_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00294_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00295_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00296_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00297_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00298_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00299_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00300_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00301_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00302_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_emphasis",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00303_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s3_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s3"
   },
   "BLOOM_SLOT_00304_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00305_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00306_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_link_url_connect_with_bloom",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00307_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00308_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_link_url_see_faqs",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00309_END": {
-    "type": "ministries-page",
+    "type": "page",
     "slug": "ministries",
     "key": "s4_link_label_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-ministries-s4"
   },
   "BLOOM_SLOT_00310_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00311_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00312_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00313_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00314_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00315_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00316_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00317_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00318_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00319_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00320_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-calendar-s1"
   },
   "BLOOM_SLOT_00321_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-calendar-s1"
   },
   "BLOOM_SLOT_00322_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s1"
   },
   "BLOOM_SLOT_00323_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00324_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s1"
   },
   "BLOOM_SLOT_00325_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00326_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00327_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00328_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00329_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00330_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00331_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00332_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00333_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_6",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00334_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_7",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00335_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00336_END": {
-    "type": "calendar-page",
+    "type": "page",
     "slug": "calendar",
     "key": "s2_body_text_8",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-calendar-s2"
   },
   "BLOOM_SLOT_00337_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00338_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00339_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00340_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00341_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00342_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00343_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00344_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00345_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00346_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00347_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-privacy-policy-s1"
   },
   "BLOOM_SLOT_00348_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-privacy-policy-s1"
   },
   "BLOOM_SLOT_00349_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s1"
   },
   "BLOOM_SLOT_00350_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00351_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s1"
   },
   "BLOOM_SLOT_00352_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_subheading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00353_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00354_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_subheading_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00355_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00356_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_subheading_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00357_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00358_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_subheading_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00359_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_body_text_4",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00360_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_link_url_info_bloominthedesert_org",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00361_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00362_END": {
-    "type": "privacy-policy-page",
+    "type": "page",
     "slug": "privacy-policy",
     "key": "s2_body_text_5",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-privacy-policy-s2"
   },
   "BLOOM_SLOT_00363_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00364_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00365_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00366_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00367_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00368_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00369_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00370_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00371_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00372_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00373_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-faq-s1"
   },
   "BLOOM_SLOT_00374_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-faq-s1"
   },
   "BLOOM_SLOT_00375_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-faq-s1"
   },
   "BLOOM_SLOT_00376_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00377_END": {
-    "type": "faq-page",
+    "type": "page",
     "slug": "faq",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-faq-s1"
   },
   "BLOOM_SLOT_00378_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00379_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00380_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "seo_title",
     "mode": "text"
   },
   "BLOOM_SLOT_00381_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00382_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00383_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "meta_description",
     "mode": "text"
   },
   "BLOOM_SLOT_00384_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00385_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "social_image",
     "mode": "absolute-media"
   },
   "BLOOM_SLOT_00386_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00387_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "social_image",
     "mode": "alt"
   },
   "BLOOM_SLOT_00388_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s1_image",
-    "mode": "media"
+    "mode": "media",
+    "panel": "bloom-donate-s1"
   },
   "BLOOM_SLOT_00389_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s1_image",
-    "mode": "alt"
+    "mode": "alt",
+    "panel": "bloom-donate-s1"
   },
   "BLOOM_SLOT_00390_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s1_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s1"
   },
   "BLOOM_SLOT_00391_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "title",
     "mode": "native-title"
   },
   "BLOOM_SLOT_00392_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s1_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s1"
   },
   "BLOOM_SLOT_00393_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_body_text",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s2"
   },
   "BLOOM_SLOT_00394_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_heading",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s2"
   },
   "BLOOM_SLOT_00395_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_body_text_2",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s2"
   },
   "BLOOM_SLOT_00396_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_link_url_questions_about_giving",
-    "mode": "url"
+    "mode": "url",
+    "panel": "bloom-donate-s2"
   },
   "BLOOM_SLOT_00397_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_link_label",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s2"
   },
   "BLOOM_SLOT_00398_END": {
-    "type": "donate-page",
+    "type": "page",
     "slug": "donate",
     "key": "s2_body_text_3",
-    "mode": "text"
+    "mode": "text",
+    "panel": "bloom-donate-s2"
   }
 }
