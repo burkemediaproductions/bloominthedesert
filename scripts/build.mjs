@@ -132,7 +132,9 @@ const dateSort=(a,b)=>asText(b.data.service_date||b.data.source_published_at).lo
 function isPublicPdf(pdf){if(!pdf||pdf?.bucket==='uploads-private')return false;try{const u=media(pdf,true);return !!u&&!/(?:uploads-private|\/object\/sign\/)/i.test(u)&&(!pdf?.bucket||pdf.bucket==='uploads-public');}catch{return false;}}
 const bulletins=rows('bulletins').filter(e=>validDate(e.data.service_date)&&isPublicPdf(e.data.pdf)).sort(dateSort);
 const videos=rows('worship-videos').filter(e=>/^[A-Za-z0-9_-]{11}$/.test(e.data.youtube_video_id||'')).sort(dateSort);
-const featured=videos.find(x=>x.data.is_featured===true)||videos[0];
+// The latest-service panel follows the newest published YouTube upload, not an old editorial pin.
+const videoTimestamp=e=>Date.parse(e.data.source_published_at)||Date.parse(e.data.service_date)||0;
+const featured=[...videos].sort((a,b)=>videoTimestamp(b)-videoTimestamp(a)||a.slug.localeCompare(b.slug))[0];
 const vtitle=e=>displayTitle(e,bullet(e));
 const youtube=e=>'https://www.youtube.com/watch?v='+e.data.youtube_video_id;
 const bullet=e=>linkedBulletin(e,bulletins,videos);
@@ -211,7 +213,7 @@ function block(name,route){
   if(name==='bulletin-actions')return '<div class="bulletin-actions reveal">'+(bulletins[0]?link(media(bulletins[0].data.pdf),'Download Latest Sunday Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"'):'')+link('/bulletins/','See All Bulletins','button button-light')+'</div>';
   if(name==='featured-video'){
     if(!featured)return '<div class="card">'+(org&&!org.youtube?'Contact Bloom for worship videos.':link(org?.youtube||'https://www.youtube.com/@BloomInTheDesert','Watch Bloom on YouTube','button button-primary'))+'</div>';
-    const e=featured,d=e.data,b=bullet(e);return '<div class="featured-video-shell reveal"><div class="featured-video-frame"><iframe src="https://www.youtube.com/embed/'+esc(d.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-video-copy"><p class="livestream-label">Featured Service</p><h3>'+esc(vtitle(e))+'</h3><p>'+esc(d.summary||'Join Bloom in worship online and revisit the featured service at your convenience.')+'</p><div class="cluster">'+link(youtube(e),'Watch on YouTube','button button-primary',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Open Bulletin','button button-outline'):'')+link(videoRoute(e),'Service details','button button-outline')+'</div></div></div>';
+    const e=featured,d=e.data,b=bullet(e);return '<div class="featured-video-shell reveal"><div class="featured-video-frame"><iframe src="https://www.youtube.com/embed/'+esc(d.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-video-copy"><p class="livestream-label">Latest Worship Service</p><h3>'+esc(vtitle(e))+'</h3><p>'+esc(d.summary||'Join Bloom in worship online and revisit our latest service at your convenience.')+'</p><div class="cluster">'+link(youtube(e),'Watch on YouTube','button button-primary',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Open Bulletin','button button-outline'):'')+link(videoRoute(e),'Service details','button button-outline')+'</div></div></div>';
   }
   if(name==='videos')return archiveContent('livestreams',0);
   throw Error('Unknown template block '+name);

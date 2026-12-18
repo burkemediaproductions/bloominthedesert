@@ -55,8 +55,11 @@ test('CMS build: page fields, menu, gallery, drafts and new record, full details
     const office=data.entries.find(e=>e.content_type_slug==='church-hours'&&e.slug==='office');
     worship.data.start_time.time='11:15';worship.data.end_time.time='12:15';
     office.data.days=['Monday','Tuesday'];office.data.start_time.time='13:00';office.data.end_time.time='17:30';
-    for(let n=0;n<15;n++)data.entries.push({content_type_slug:'worship-videos',slug:'archive-fixture-'+n,title:'Welcome To Bloom!',status:'published',data:{youtube_video_id:'Archive'+String(n).padStart(4,'0'),source_published_at:'2026-12-13T18:00:00Z',...(n===0?{bulletin_slug:'test-bulletin',service_date:'2026-12-13'}:{})}});
-    data.entries.push({content_type_slug:'worship-videos',slug:'private-video',title:'PRIVATE_VIDEO',status:'draft',data:{youtube_video_id:'Draft000001'}},{content_type_slug:'bulletins',slug:'private-file',title:'PRIVATE_FILE',status:'published',data:{service_date:'2026-12-14',pdf:{bucket:'uploads-private',path:'secret.pdf'}}});
+    // An existing older editorial pin must not override the latest published upload.
+    const olderPin=data.entries.find(e=>e.content_type_slug==='worship-videos');
+    assert.ok(olderPin);olderPin.data.is_featured=true;
+    for(let n=0;n<15;n++)data.entries.push({content_type_slug:'worship-videos',slug:'archive-fixture-'+n,title:'Welcome To Bloom!',status:'published',data:{youtube_video_id:'Archive'+String(n).padStart(4,'0'),source_published_at:n===0?'2026-12-13T23:00:00Z':'2026-12-13T18:00:00Z',...(n===0?{bulletin_slug:'test-bulletin',service_date:'2026-12-13'}:{})}});
+    data.entries.push({content_type_slug:'worship-videos',slug:'private-video',title:'PRIVATE_VIDEO',status:'draft',data:{youtube_video_id:'Draft000001',source_published_at:'2027-01-01T00:00:00Z',is_featured:true}},{content_type_slug:'bulletins',slug:'private-file',title:'PRIVATE_FILE',status:'published',data:{service_date:'2026-12-14',pdf:{bucket:'uploads-private',path:'secret.pdf'}}});
     let result=await run();assert.equal(result.code,0,result.log);
     for(const rel of Object.values(sourceRoutes))assert.ok((await file(rel)).includes('<!doctype html>'));
     const h=await file('index.html');assert.ok(h.includes('Test H1 &amp; &lt;script&gt;'));assert.ok(h.includes('A test body &lt;script&gt;'));assert.ok(h.includes('test-photo.jpg'));assert.ok(h.includes('Test alt'));assert.ok(h.includes('Test menu'));assert.ok(requestedTypes.has('page'));assert.ok([...requestedTypes].every(t=>!t.endsWith('-page')));
@@ -72,6 +75,9 @@ test('CMS build: page fields, menu, gallery, drafts and new record, full details
     assert.ok((await file('livestreams/index.html')).includes('test.pdf'));const archive=await file('bulletins/index.html');assert.ok(archive.includes('Test bulletin'));assert.ok(archive.includes('Sunday Bulletins Test'));assert.ok(archive.includes('Bulletins SEO Test'));assert.ok(archive.includes('Bulletin panel introduction'));assert.ok(archive.includes('Bulletin summary only'));assert.ok(!archive.includes('FULL NOTES'));assert.ok(!archive.includes('PRIVATE_BULLETIN'));
     const bulletinDetail=await file('bulletins/test-bulletin/index.html');assert.ok(bulletinDetail.includes('<strong>Bulletin FULL NOTES &lt;script&gt;</strong>'));assert.ok(!bulletinDetail.includes('javascript:'));
     const watchListing=await file('livestreams/index.html');
+    const latestPanel=watchListing.split('class="featured-video-shell reveal"')[1]?.split('class="livestream-label"')[0];
+    assert.ok(latestPanel?.includes('embed/Archive0000?rel=0'),'Newest published upload must win over the older feature pin and newer draft');
+    assert.ok(watchListing.includes('Latest Worship Service'));
     assert.equal((watchListing.match(/class="video-card"/g)||[]).length,12);
     assert.ok(watchListing.includes('/livestreams/page/2/'));
     assert.ok((await file('livestreams/page/2/index.html')).includes('Watch service'));
