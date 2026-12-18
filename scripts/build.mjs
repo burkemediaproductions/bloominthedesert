@@ -1,3 +1,4 @@
+import {PAGE_SIZE,validDate,uploadDay,serviceDay,displayDay,dateLabel,linkedBulletin,displayTitle,pages,listRoute} from './worship-archive.mjs';
 import {organizationProfile} from './organization-profile.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -128,17 +129,43 @@ const link=(u,label,classes='',more='')=>'<a'+(classes?' class="'+esc(classes)+'
 const img=(v,attrs='')=>'<img src="'+esc(media(v))+'" alt="'+esc(alt(v))+'"'+attrs+'>';
 const empty=s=>'<p class="muted">'+esc(s)+'</p>';
 const dateSort=(a,b)=>asText(b.data.service_date||b.data.source_published_at).localeCompare(asText(a.data.service_date||a.data.source_published_at))|| (Number(a.data.sort_order)||9999)-(Number(b.data.sort_order)||9999)||a.slug.localeCompare(b.slug);
-const bulletins=rows('bulletins').filter(e=>media(e.data.pdf,true)&&/^\d{4}-\d{2}-\d{2}$/.test(e.data.service_date||'')).sort(dateSort);
+function isPublicPdf(pdf){if(!pdf||pdf?.bucket==='uploads-private')return false;try{const u=media(pdf,true);return !!u&&!/(?:uploads-private|\/object\/sign\/)/i.test(u)&&(!pdf?.bucket||pdf.bucket==='uploads-public');}catch{return false;}}
+const bulletins=rows('bulletins').filter(e=>validDate(e.data.service_date)&&isPublicPdf(e.data.pdf)).sort(dateSort);
 const videos=rows('worship-videos').filter(e=>/^[A-Za-z0-9_-]{11}$/.test(e.data.youtube_video_id||'')).sort(dateSort);
 const featured=videos.find(x=>x.data.is_featured===true)||videos[0];
-const vtitle=e=>e.data.title_override||e.title||e.data.source_title;
+const vtitle=e=>displayTitle(e,bullet(e));
 const youtube=e=>'https://www.youtube.com/watch?v='+e.data.youtube_video_id;
-const bullet=e=>bulletins.find(b=>b.slug===e.data.bulletin_slug);
+const bullet=e=>linkedBulletin(e,bulletins,videos);
 const galleries=gal=>sorted('gallery-images',e=>e.data.gallery===gal&&!!media(e.data.image,true));
 const detailRoutes=[];
 const detailSlug=e=>{if(!/^[a-zA-Z0-9_-]+$/.test(e.slug))throw Error('Invalid public entry slug');return e.slug.toLowerCase();};
 const hasBody=e=>unescape(rich(e.data.body).replace(/<[^>]*>/g,'')).trim().length>0;
 function detailLink(e,collection){if(!hasBody(e))return '';return link('/'+collection+'/'+detailSlug(e)+'/','Read more','button button-outline');}
+const videoRoute=e=>'/livestreams/'+detailSlug(e)+'/';
+const bulletinRoute=e=>'/bulletins/'+detailSlug(e)+'/';
+const thumb=e=>media(e.data.thumbnail,true)||'https://i.ytimg.com/vi/'+e.data.youtube_video_id+'/hqdefault.jpg';
+function player(e,cls='watch-player'){return '<div class="'+cls+'"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(e.data.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';}
+const videoDay=e=>serviceDay(e)||bullet(e)?.data.service_date||uploadDay(e.data.source_published_at);
+const videoDate=e=>dateLabel(videoDay(e));
+const videoMeta=e=>(e.data.category||'Worship Video')+(videoDate(e)?' · '+(serviceDay(e)||bullet(e)?'':'Uploaded ')+videoDate(e):'');
+function videoCard(e){
+ const b=bullet(e), title=vtitle(e), route=videoRoute(e);
+ return '<article class="video-card"><a class="video-thumb" href="'+esc(route)+'" aria-label="'+esc('Watch '+title)+'"><img src="'+esc(thumb(e))+'" alt="'+esc(alt(e.data.thumbnail))+'" loading="lazy" decoding="async" width="480" height="360"><span class="video-play" aria-hidden="true">▶</span></a><div class="video-card-body"><p class="video-meta">'+esc(videoMeta(e))+'</p><h3>'+link(route,title)+'</h3>'+(e.data.summary?'<p>'+esc(e.data.summary)+'</p>':'')+'<div class="cluster">'+link(route,'Watch service','button button-outline')+(b?link(bulletinRoute(b),'Bulletin','button button-light'):'')+'</div></div></article>';
+}
+function bulletinCard(b){return '<article class="card archive-bulletin-card"><p class="video-meta">'+esc(dateLabel(b.data.service_date))+'</p><h3>'+link(bulletinRoute(b),b.title)+'</h3>'+(b.data.summary?'<p>'+esc(b.data.summary)+'</p>':'')+'<div class="cluster">'+link(bulletinRoute(b),'View bulletin','button button-outline')+link(media(b.data.pdf),'Download PDF','button button-primary',' target="_blank" rel="noopener noreferrer"')+'</div></article>';}
+const archiveSets={livestreams:pages(videos),bulletins:pages(bulletins)};
+function archiveNav(kind,i){
+ const total=archiveSets[kind].length;if(total<2)return '';
+ return '<nav class="archive-pagination" aria-label="Archive pages">'+(i?link(listRoute(kind,i-1),'Previous','button button-outline'):'')+'<span>Page '+(i+1)+' of '+total+'</span>'+(i+1<total?link(listRoute(kind,i+1),'Next','button button-outline'):'')+'<label>Go to page <select class="archive-page-select" aria-label="Go to page">'+Array.from({length:total},(_,n)=>'<option value="'+esc(listRoute(kind,n))+'"'+(i===n?' selected':'')+'>'+(n+1)+'</option>').join('')+'</select></label></nav>';
+}
+const plain=v=>unescape(rich(v).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+function archiveContent(kind,i){
+ const list=archiveSets[kind][i], video=kind==='livestreams', item=video?videoCard:bulletinCard;
+ const all=video?videos:bulletins;
+ const years=[...new Set(all.map(e=>(video?videoDay(e):e.data.service_date).slice(0,4)).filter(Boolean))].sort().reverse();
+ if(!all.length)return video?empty('Visit Bloom on YouTube for worship videos.'):'<div class="card"><h2>Sunday bulletins</h2><p>For a copy of a Sunday bulletin, please contact the church office.</p>'+link('/connect/','Contact Bloom','button button-primary')+'</div>';
+ return '<div class="archive-browser" data-archive="'+kind+'"><form class="archive-search" hidden role="search"><label>Search '+(video?'worship videos':'bulletins')+'<input type="search" name="q" placeholder="Search by title, date or bulletin text"></label><label>Year<select name="year"><option value="">All years</option>'+years.map(y=>'<option>'+esc(y)+'</option>').join('')+'</select></label><label>Month<select name="month"><option value="">All months</option>'+Array.from({length:12},(_,n)=>'<option value="'+String(n+1).padStart(2,'0')+'">'+dateLabel('2026-'+String(n+1).padStart(2,'0')+'-01').split(' ')[0]+'</option>').join('')+'</select></label><button class="button button-primary" type="submit">Search</button><button class="button button-outline" type="reset">Reset</button></form><p class="archive-status" role="status"></p><div class="'+(video?'video-archive-grid':'bulletin-archive-grid')+'" data-archive-grid>'+list.map(item).join('')+'</div><div data-archive-pagination>'+archiveNav(kind,i)+'</div></div>';
+}
 function renderMenu(name,route){
   const list=['desktop-home','desktop-links','mobile-navigation','footer-navigation'].includes(name);
   return menuMap.get(name).map(x=>{
@@ -184,12 +211,9 @@ function block(name,route){
   if(name==='bulletin-actions')return '<div class="bulletin-actions reveal">'+(bulletins[0]?link(media(bulletins[0].data.pdf),'Download Latest Sunday Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"'):'')+link('/bulletins/','See All Bulletins','button button-light')+'</div>';
   if(name==='featured-video'){
     if(!featured)return '<div class="card">'+(org&&!org.youtube?'Contact Bloom for worship videos.':link(org?.youtube||'https://www.youtube.com/@BloomInTheDesert','Watch Bloom on YouTube','button button-primary'))+'</div>';
-    const e=featured,d=e.data,b=bullet(e);return '<div class="featured-video-shell reveal"><div class="featured-video-frame"><iframe src="https://www.youtube.com/embed/'+esc(d.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-video-copy"><p class="livestream-label">Featured Service</p><h3>'+esc(vtitle(e))+'</h3><p>'+esc(d.summary||'Join Bloom in worship online and revisit the featured service at your convenience.')+'</p><div class="cluster">'+link(youtube(e),'Watch on YouTube','button button-primary',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Open Bulletin','button button-outline'):'')+detailLink(e,'livestreams')+'</div></div></div>';
+    const e=featured,d=e.data,b=bullet(e);return '<div class="featured-video-shell reveal"><div class="featured-video-frame"><iframe src="https://www.youtube.com/embed/'+esc(d.youtube_video_id)+'?rel=0" title="'+esc(vtitle(e))+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-video-copy"><p class="livestream-label">Featured Service</p><h3>'+esc(vtitle(e))+'</h3><p>'+esc(d.summary||'Join Bloom in worship online and revisit the featured service at your convenience.')+'</p><div class="cluster">'+link(youtube(e),'Watch on YouTube','button button-primary',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Open Bulletin','button button-outline'):'')+link(videoRoute(e),'Service details','button button-outline')+'</div></div></div>';
   }
-  if(name==='videos')return videos.map(e=>{
-    const d=e.data,b=bullet(e),title=vtitle(e);const thumb=media(d.thumbnail,true)||'https://i.ytimg.com/vi/'+d.youtube_video_id+'/hqdefault.jpg';
-    return '<article class="video-card reveal"><a class="video-thumb" href="'+esc(youtube(e))+'" target="_blank" rel="noopener noreferrer" aria-label="Watch '+esc(title)+' on YouTube"><img src="'+esc(thumb)+'" alt="'+esc(alt(d.thumbnail)||'Thumbnail for '+title)+'" loading="lazy"><span class="video-play">▶</span></a><div class="video-card-body"><p class="video-meta">'+esc(d.category||'Worship Video')+(d.service_date?' · '+esc(d.service_date):'')+'</p><h3>'+esc(title)+'</h3>'+(d.summary?'<p>'+esc(d.summary)+'</p>':'')+'<div class="cluster">'+link(youtube(e),'Watch','button button-outline',' target="_blank" rel="noopener noreferrer"')+(b?link(media(b.data.pdf),'Bulletin','button button-light'):'')+detailLink(e,'livestreams')+'</div></div></article>';
-  }).join('')||empty('Visit Bloom on YouTube for worship videos.');
+  if(name==='videos')return archiveContent('livestreams',0);
   throw Error('Unknown template block '+name);
 }
 const routeFor=page=>page==='home'?'/':page==='404'?'/404.html':'/'+page+'/';
@@ -255,7 +279,7 @@ for(const [page,rel] of Object.entries(routes)){
     if(!galleries('home-community').length)html=html.replace(/<!--GALLERY_START-->[\s\S]*?<!--GALLERY_END-->/, '');
     
   }
-  if(page==='livestreams')frame=html;
+  if(page==='livestreams'){html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/worship-archive.css"></head>').replace('</body>','<script src="/assets/js/worship-archive.js" defer></script></body>');frame=html;}
   await write(rel,html);
 }
 function newPage(title,description,route,body,options={}){
@@ -264,8 +288,8 @@ function newPage(title,description,route,body,options={}){
     .replace(/<meta (?:name|property)="(?:og:title|twitter:title)" content="[^"]*">/g,m=>m.replace(/content="[^"]*"/,()=> 'content="'+esc(title)+'"'))
     .replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+site+route+'">')
     .replace(/<meta property="og:url" content="[^"]*">/,'<meta property="og:url" content="'+site+route+'">')
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>'<script type="application/ld+json">'+schemaJson({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:site+route})+'</script>')
-    .replace(/<main id="main-content">[\s\S]*?<\/main>/,()=>'<main id="main-content"><div class="breadcrumbs container"><a href="/">Home</a> / <a href="/livestreams/">Livestreams</a> / <span>'+esc(title)+'</span></div><section class="page-hero small-hero"><div class="hero-media"><img src="'+esc(options.heroImage?media(options.heroImage):'/assets/img/placeholders/page-livestream.jpg')+'" alt="'+esc(alt(options.heroImage))+'" aria-hidden="true"></div><div class="hero-overlay"></div><div class="container hero-content reveal"><h1>'+esc(title)+'</h1><p class="lead">'+esc(options.intro??description)+'</p></div></section><section class="section section-sky"><div class="container">'+body+'</div></section></main>');
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,()=>'<script type="application/ld+json">'+schemaJson(options.schema||{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:site+route})+'</script>')
+    .replace(/<main id="main-content">[\s\S]*?<\/main>/,()=>options.main||'<main id="main-content"><div class="breadcrumbs container"><a href="/">Home</a> / <a href="'+(route.startsWith('/bulletins/')?'/bulletins/':'/livestreams/')+'">'+(route.startsWith('/bulletins/')?'Bulletins':'Livestreams')+'</a> / <span>'+esc(title)+'</span></div><section class="page-hero small-hero"><div class="hero-media"><img src="'+esc(options.heroImage?media(options.heroImage):'/assets/img/placeholders/page-livestream.jpg')+'" alt="'+esc(alt(options.heroImage))+'" aria-hidden="true"></div><div class="hero-overlay"></div><div class="container hero-content reveal"><h1>'+esc(title)+'</h1><p class="lead">'+esc(options.intro??description)+'</p></div></section><section class="section section-sky"><div class="container">'+body+'</div></section></main>');
   if(options.socialImage){
     const socialUrl=esc(new URL(media(options.socialImage),site).href);
     const socialAlt=esc(alt(options.socialImage));
@@ -274,23 +298,60 @@ function newPage(title,description,route,body,options={}){
   }
   return shell;
 }
-const bulletinBody=bulletins.map(b=>'<article class="card reveal"><h2>'+esc(b.title)+'</h2><p>'+esc(b.data.service_date)+'</p>'+(b.data.summary?'<p>'+esc(b.data.summary)+'</p>':'')+link(media(b.data.pdf),'Download Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"')+detailLink(b,'bulletins')+'</article>').join('')||'<div class="card"><h2>Sunday bulletins</h2><p>For a copy of a Sunday bulletin, please contact the church office.</p>'+link('/connect/','Contact Bloom','button button-primary')+'</div>';
 const bulletinPage=record('page','bulletins'), bulletinHero=panel('bulletins','bloom-bulletins-s1');
 for(const key of ['seo_title','meta_description','social_image'])if(!(key in bulletinPage.data))throw Error('Missing bulletin page field '+key);
 for(const key of ['s1_body_text','s1_image'])if(!(key in bulletinHero))throw Error('Missing bulletin hero field '+key);
-await write('bulletins/index.html',newPage(bulletinPage.title,bulletinPage.data.meta_description,'/bulletins/',bulletinBody,{
-  seoTitle:bulletinPage.data.seo_title, socialImage:bulletinPage.data.social_image,
-  heroImage:bulletinHero.s1_image,intro:bulletinHero.s1_body_text
-}));sitePaths.push('/bulletins/');
-for(const [collection,list] of [['resources',rows('resources')],['livestreams',videos],['bulletins',bulletins]]){
-  for(const e of list.filter(hasBody)){
-    const route='/'+collection+'/'+detailSlug(e)+'/';if(sitePaths.includes(route))throw Error('Duplicate detail route '+route);
-    const title=collection==='livestreams'?vtitle(e):e.title;const body='<article class="card reveal">'+rich(e.data.body)+'</article>'+(collection==='livestreams'?link(youtube(e),'Watch on YouTube','button button-primary'):collection==='bulletins'?link(media(e.data.pdf),'Download Bulletin','button button-primary'):'');
-    await write(route.slice(1)+'index.html',newPage(title,e.data.summary||title,route,body));sitePaths.push(route);
-  }
+function bulletinListing(i){const route=listRoute('bulletins',i),suffix=i?' — Page '+(i+1):'';return newPage(bulletinPage.title+suffix,bulletinPage.data.meta_description,route,archiveContent('bulletins',i),{
+ seoTitle:bulletinPage.data.seo_title+suffix,socialImage:bulletinPage.data.social_image,heroImage:bulletinHero.s1_image,intro:bulletinHero.s1_body_text
+});}
+for(let i=0;i<archiveSets.bulletins.length;i++){const route=listRoute('bulletins',i);await write(route.slice(1)+'index.html',bulletinListing(i));sitePaths.push(route);}
+for(let i=1;i<archiveSets.livestreams.length;i++){
+ const route=listRoute('livestreams',i),title='Worship Video Archive — Page '+(i+1);
+ await write(route.slice(1)+'index.html',newPage(title,'Browse archived worship services from Bloom in the Desert Ministries in Palm Springs.',route,archiveContent('livestreams',i)));sitePaths.push(route);
+}
+for(const e of rows('resources').filter(hasBody)){
+ const route='/resources/'+detailSlug(e)+'/';if(sitePaths.includes(route))throw Error('Duplicate detail route '+route);
+ await write(route.slice(1)+'index.html',newPage(e.title,e.data.summary||e.title,route,'<article class="card reveal">'+rich(e.data.body)+'</article>'));sitePaths.push(route);
+}
+function serviceNavigation(list,e,routeFn,kind){
+ const i=list.indexOf(e);return '<nav class="archive-pagination" aria-label="'+kind+' navigation">'+(i+1<list.length?link(routeFn(list[i+1]),'Older','button button-outline'):'')+link(kind==='Worship video'?'/livestreams/':'/bulletins/','Back to archive','button button-light')+(i>0?link(routeFn(list[i-1]),'Newer','button button-outline'):'')+'</nav>';
+}
+for(const e of videos){
+ const route=videoRoute(e);if(sitePaths.includes(route))throw Error('Duplicate detail route '+route);
+ const title=vtitle(e),b=bullet(e),description=asText(e.data.summary).trim()||'Watch '+title+' from Bloom in the Desert Ministries in Palm Springs.';
+ const upload=e.data.source_published_at, thumbnail=new URL(thumb(e),site).href;
+ const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:site+route};
+ if(uploadDay(upload))schema.mainEntity={'@type':'VideoObject',name:title,description,thumbnailUrl:[thumbnail],uploadDate:upload,embedUrl:'https://www.youtube-nocookie.com/embed/'+e.data.youtube_video_id,url:site+route};
+ const main='<main id="main-content"><div class="breadcrumbs container"><a href="/">Home</a> / <a href="/livestreams/">Livestreams</a> / <span>'+esc(title)+'</span></div><section class="section section-sky"><div class="container watch-layout"><header><p class="video-meta">'+esc(videoMeta(e))+'</p><h1>'+esc(title)+'</h1></header>'+player(e)+'<div class="cluster">'+(b?link(media(b.data.pdf),'Download Sunday Bulletin','button button-primary',' target="_blank" rel="noopener noreferrer"'):'')+link(youtube(e),'Watch on YouTube','button button-outline',' target="_blank" rel="noopener noreferrer"')+'</div><p>'+esc(description)+'</p>'+(hasBody(e)?'<article class="card">'+rich(e.data.body)+'</article>':'')+(b?'<article class="card bulletin-reading"><h2>Sunday bulletin</h2><p>'+esc(b.title)+'</p>'+link(bulletinRoute(b),'View bulletin and full text','button button-outline')+(hasBody(b)?'<div class="bulletin-text">'+rich(b.data.body)+'</div>':'')+'</article>':'')+serviceNavigation(videos,e,videoRoute,'Worship video')+'</div></section></main>';
+ await write(route.slice(1)+'index.html',newPage(title,description,route,'',{main,schema,socialImage:{url:thumbnail,alt:title}}));sitePaths.push(route);
+}
+for(const b of bulletins){
+ const route=bulletinRoute(b);if(sitePaths.includes(route))throw Error('Duplicate detail route '+route);
+ const associated=videos.filter(e=>bullet(e)?.slug===b.slug);
+ const body='<article class="card bulletin-reading"><div class="cluster">'+link(media(b.data.pdf),'Download Original PDF','button button-primary',' target="_blank" rel="noopener noreferrer"')+associated.map(e=>link(videoRoute(e),'Watch '+vtitle(e),'button button-outline')).join('')+'</div>'+(hasBody(b)?'<h2>Bulletin text</h2><div class="bulletin-text">'+rich(b.data.body)+'</div>':'')+'</article>'+serviceNavigation(bulletins,b,bulletinRoute,'Bulletin');
+ await write(route.slice(1)+'index.html',newPage(b.title,b.data.summary||'Worship bulletin from Bloom in the Desert Ministries for '+dateLabel(b.data.service_date)+'.',route,body));sitePaths.push(route);
+}
+// Search index is requested only on interaction. No draft, private file or unapproved bulletin text enters it.
+for(const kind of ['livestreams','bulletins']){
+ const isVideo=kind==='livestreams', list=isVideo?videos:bulletins;
+ const search=list.map(e=>{
+  const b=isVideo?bullet(e):e;
+  return {title:isVideo?vtitle(e):e.title,route:isVideo?videoRoute(e):bulletinRoute(e),date:isVideo?videoDay(e):e.data.service_date,meta:isVideo?videoMeta(e):dateLabel(e.data.service_date),summary:asText(e.data.summary),thumb:isVideo?thumb(e):'',bulletin:isVideo&&b?bulletinRoute(b):'',pdf:isVideo?'':media(e.data.pdf),search:[isVideo?asText(e.data.source_title):'',plain(e.data.body),isVideo&&b?plain(b.data.body):'',b?.title].filter(Boolean).join(' ')};
+ });
+ await write('archive-data/'+kind+'.json',JSON.stringify(search));
 }
 const redirects=await read('content/redirects.json');const lines=[];
 for(const r of redirects){if(!/^\/(?!\/)[A-Za-z0-9_./-]+$/.test(r.from)||!sitePaths.includes(r.to)||sitePaths.includes(r.from))throw Error('Invalid redirect '+r.from);lines.push(r.from+' '+r.to+' 301');}
+// Old WordPress PDF URLs can be restored only for explicitly published imported files.
+const legacyPdfPaths=new Set();
+for(const b of bulletins){
+ const destination=media(b.data.pdf);
+ if(!destination.startsWith('https://'))continue;
+ for(const old of Array.isArray(b.data.pdf?.legacy_paths)?b.data.pdf.legacy_paths:[]){
+  if(typeof old!=='string'||!/^\/wp-content\/uploads\/\d{4}\/\d{2}\/[A-Za-z0-9_.%()'-]+\.pdf$/i.test(old)||legacyPdfPaths.has(old))continue;
+  legacyPdfPaths.add(old);lines.push(old+' '+destination+' 301');
+ }
+}
 await write('_redirects',lines.join('\n')+'\n/* /404.html 404\n');
 const staging=process.env.BLOOM_NOINDEX==='true'||(process.env.NETLIFY==='true'&&process.env.CONTEXT!=='production');
 if(staging){
